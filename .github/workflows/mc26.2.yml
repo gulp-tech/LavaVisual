@@ -47,7 +47,16 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          ports/mc26.2/gradlew -p ports/mc26.2 obfuscateJar --no-daemon 2>&1 | tee -a build.log
+          if ! ports/mc26.2/gradlew -p ports/mc26.2 obfuscateJar --no-daemon 2>&1 | tee -a build.log; then
+            python3 - <<'PY'
+            lines = open('build.log', errors='replace').read().splitlines()[-60:]
+            for i in range(0, len(lines), 15):
+                msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                print(f'::error title=Protected jar::{msg}')
+            PY
+            exit 1
+          fi
+          ls -la ports/mc26.2/build/libs/
           python3 - <<'PY'
           import json, zipfile
           from pathlib import Path

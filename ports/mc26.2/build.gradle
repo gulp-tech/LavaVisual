@@ -52,7 +52,7 @@ tasks.register('classpathFile') {
 // Protected jar: ProGuard rename-only pass over the built mod jar (see proguard.pro).
 // Not part of `build` on purpose: the normal jar stays exactly what CI smoke-tests.
 configurations { proguardTool }
-dependencies { proguardTool 'com.guardsquare:proguard-base:7.9.1' }
+dependencies { proguardTool 'com.guardsquare:proguard-base:7.10.0' }
 
 tasks.register('obfuscateJar', JavaExec) {
     dependsOn tasks.named('jar')
