@@ -117,8 +117,8 @@ public final class UiDraw {
         int r = Math.max(0, Math.min(radius, Math.min(w, h) / 2));
         round(g, x, y, w, h, r, rim);
         roundV(g, x + 1, y + 1, w - 2, h - 2, Math.max(0, r - 1), alpha(top, opacity), alpha(bottom, opacity));
-        int glossH = Math.max(2, h * 2 / 5);
-        roundV(g, x + 1, y + 1, w - 2, glossH, Math.max(0, r - 1), alpha(0xFFFFFF, 0.10 * opacity), 0x00FFFFFF);
+        int glossH = Math.max(2, h / 2);
+        roundV(g, x + 1, y + 1, w - 2, glossH, Math.max(0, r - 1), alpha(0xFFFFFF, 0.17 * opacity), 0x00FFFFFF);
     }
 
     /** Vertical gradient (ARGB top to bottom) with the same smooth corners as {@link #round}. */

@@ -111,8 +111,7 @@ public final class LavaTitleScreen extends Screen {
         UiDraw.roundH(g, 0, 0, width, height, 0, UiDraw.alpha(0x05070C, 0.9 * enter), UiDraw.alpha(0x05070C, 0.3 * enter));
         g.fillGradient(0, height / 2, width, height, 0x00000000, UiDraw.alpha(0x05070C, 0.6 * enter));
         g.fillGradient(0, height - 70, width, height, 0x00000000, UiDraw.alpha(UiDraw.mix(ac, ac2, 0.35), 0.1 * enter));
-        embers(g, now, ac, ac2, enter);
-        aurora(g, now, ac, ac2, enter);
+        snow(g, now, enter);
 
         List<Item> list = items;
         int left = Math.max(22, (int) (width * 0.075)), buttonW = Math.clamp(width / 3, 160, 214);
@@ -133,8 +132,6 @@ public final class LavaTitleScreen extends Screen {
 
         // Logo (twice the menu size, pixel-exact texture), name and edition.
         int lift = (int) Math.round((1 - enter) * 10);
-        // Soft glow behind the logo: many faint discs read as a smooth radial gradient, without a visible edge.
-        UiDraw.glowDisc(g, left + logoW, top + logoH + lift, 150, UiDraw.alpha(UiDraw.mix(ac, ac2, 0.3), 0.2 * enter));
         g.pose().pushMatrix();
         g.pose().translate(left, top + lift);
         g.pose().scale(2f);
@@ -200,24 +197,6 @@ public final class LavaTitleScreen extends Screen {
         }
         hits.add(new Hit(x, y, 24, 24, action));
     }
-    // Two wide aurora curtains sweeping slowly across the panorama in the theme colours: rows of pale
-    private void aurora(GuiGraphicsExtractor g, long now, int ac, int ac2, double enter) {
-        double t = now / 1e9;
-        for (int k = 0; k < 2; k++) {
-            int color = UiDraw.mix(k == 0 ? ac : ac2, 0xFFFFFF, 0.25);
-            double base = height * (0.30 + 0.16 * k), slope = (k == 0 ? 1 : -1) * 0.42;
-            double drift = Math.sin(t * (0.11 + 0.05 * k) + k * 2.1) * height * 0.05;
-            int step = 16;
-            for (int x = 0; x < width; x += step) {
-                double wave = Math.sin(t * 0.35 + x * 0.006 + k * 1.7) * 12;
-                int y = (int) (base + drift + x * slope + wave);
-                int thick = (int) (18 + 10 * Math.sin(t * 0.2 + x * 0.004));
-                double a = (0.05 + 0.035 * Math.sin(t * 0.3 + x * 0.01)) * enter * (1 - Math.abs(x / (double) width - 0.5) * 1.2);
-                if (a <= 0.002) continue;
-                UiDraw.round(g, x, y, step, Math.max(6, thick), thick / 2, UiDraw.alpha(color, a));
-            }
-        }
-    }
 
     /** Russian plural for "трек": 1 трек, 2 трека, 5 треков. */
     private static boolean plural(int n) {
@@ -243,7 +222,7 @@ public final class LavaTitleScreen extends Screen {
             int cy = y + i * (h + gap);
             boolean over = mx >= x && mx < x + w && my >= cy && my < cy + h;
             double hover = motion("quick" + i, over ? 1 : 0);
-            UiDraw.glass(g, x, cy, w, h, 8, 0x1A1D24, 0x12141A, UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.3), (0.18 + 0.3 * hover) * enter), (0.6 + 0.2 * hover) * enter);
+            UiDraw.glass(g, x, cy, w, h, 8, 0x1A1D24, 0x12141A, UiDraw.alpha(0xEAF6FF, (0.14 + 0.26 * hover) * enter), (0.6 + 0.2 * hover) * enter);
             UiDraw.roundH(g, x, cy, w, h, 8, UiDraw.alpha(ac, 0.08 * enter), UiDraw.alpha(ac2, 0.08 * enter));
             UiDraw.roundH(g, x, cy, 3, h, 8, UiDraw.alpha(ac, (0.8 + 0.2 * hover) * enter), UiDraw.alpha(ac2, (0.8 + 0.2 * hover) * enter));
             UiFont.text(g, font, chips[i][0], x + 12, cy + 5, UiDraw.alpha(0x8F98A6, enter), w - 18, UiFont.Face.SMALL);
@@ -252,18 +231,15 @@ public final class LavaTitleScreen extends Screen {
             hits.add(new Hit(x, cy, w, h, actions[i]));
         }
     }
-    /** Slow embers rising in both theme colours; positions are pure functions of time. */
-    private void embers(GuiGraphicsExtractor g, long now, int ac, int ac2, double enter) {
-        double t = now / 1e9, span = height + 24;
-        for (int i = 0, n = tech.gulp.lavavisual.Platform.android() ? 22 : 40; i < n; i++) {
+    // Snow falling over the panorama; positions are pure functions of time.
+    private void snow(GuiGraphicsExtractor g, long now, double enter) {
+        double t = now / 1e9, span = height + 20;
+        for (int i = 0, n = tech.gulp.lavavisual.Platform.android() ? 32 : 64; i < n; i++) {
             double r1 = frac(Math.sin(i * 12.9898) * 43758.5453), r2 = frac(Math.sin(i * 78.233) * 24634.6345), r3 = frac(Math.sin(i * 39.425) * 12345.6789);
-            double rise = (t * (6 + 14 * r2) + r3 * span) % span, life = rise / span;
-            int x = (int) (r1 * width + Math.sin(t * (0.25 + r3 * 0.5) + i) * 8), y = (int) (height + 12 - rise);
+            double fall = (t * (10 + 18 * r2) + r3 * span) % span, life = fall / span;
+            int x = (int) (r1 * width + Math.sin(t * (0.5 + r3) + i * 1.7) * 10), y = (int) (fall - 10);
             double a = Math.sin(Math.PI * life) * (0.25 + 0.45 * r3) * enter;
-            int color = UiDraw.mix(ac, ac2, r1);
-            double radius = r2 > 0.72 ? 1.4 : 0.8;
-            UiDraw.circle(g, x, y, radius * 2.6, UiDraw.alpha(color, a * 0.2));
-            UiDraw.circle(g, x, y, radius, UiDraw.alpha(color, a));
+            UiDraw.circle(g, x, y, r2 > 0.75 ? 1.9 : 1.1, UiDraw.alpha(0xFFFFFF, a));
         }
     }
     private static double frac(double v) { return v - Math.floor(v); }

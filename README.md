@@ -9,8 +9,8 @@
 
 Готовые jar лежат в `artifacts/` после сборки в GitHub Actions:
 
-- `lavavisual-1.0.1-mc26.2.jar` — обычный jar, его гоняет smoke-тест в CI;
-- `lavavisual-1.0.1-mc26.2-protected.jar` — тот же мод после ProGuard (имена классов свёрнуты, отладка вырезана).
+- `lavavisual-1.0.2-mc26.2.jar` — обычный jar, его гоняет smoke-тест в CI;
+- `lavavisual-1.0.2-mc26.2-protected.jar` — тот же мод после ProGuard (имена классов свёрнуты, отладка вырезана).
 
 Киньте jar в папку `mods`. Нужны Minecraft 26.2, Fabric Loader 0.19.3+ и Fabric API 0.161.0+26.2.
 

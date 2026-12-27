@@ -174,18 +174,14 @@ public final class ClickGuiScreen extends Screen {
     private int accent() { return LavaVisualClient.config().color("menu"); }
     private int accent2() { return LavaVisualClient.config().color2("menu"); }
     private static double frac(double v) { return v - Math.floor(v); }
-    /** Slow embers rising behind the menu in both theme colours; positions are pure functions of time (no state, no allocation). */
-    private void embers(GuiGraphicsExtractor g, int canvasW, int canvasH, long now, int ac, int ac2, double enter) {
-        double t = now / 1e9, span = canvasH + 24;
-        for (int i = 0; i < 14; i++) {
+    // Snow drifting down behind the menu; positions are pure functions of time (no state, no allocation).
+    private void snow(GuiGraphicsExtractor g, int canvasW, int canvasH, long now, double enter) {
+        double t = now / 1e9, span = canvasH + 16;
+        for (int i = 0; i < 30; i++) {
             double r1 = frac(Math.sin(i * 12.9898) * 43758.5453), r2 = frac(Math.sin(i * 78.233) * 24634.6345), r3 = frac(Math.sin(i * 39.425) * 12345.6789);
-            double rise = (t * (5 + 13 * r2) + r3 * span) % span, life = rise / span;
-            int x = (int) (r1 * canvasW + Math.sin(t * (0.25 + r3 * 0.5) + i) * 7), y = (int) (canvasH + 12 - rise);
-            double a = Math.sin(Math.PI * life) * (0.12 + 0.2 * r3) * enter;
-            int color = UiDraw.mix(ac, ac2, r1);
-            double radius = r2 > 0.72 ? 1.3 : 0.75;
-            UiDraw.circle(g, x, y, radius * 2.4, UiDraw.alpha(color, a * 0.2));
-            UiDraw.circle(g, x, y, radius, UiDraw.alpha(color, a));
+            double fall = (t * (9 + 16 * r2) + r3 * span) % span;
+            int x = (int) (r1 * canvasW + Math.sin(t * (0.5 + r3) + i * 1.7) * 9), y = (int) (fall - 8);
+            UiDraw.circle(g, x, y, r2 > 0.75 ? 1.6 : 0.95, UiDraw.alpha(0xFFFFFF, (0.16 + 0.30 * r3) * enter));
         }
     }
     private double motion(Map<String, Double> map, String key, double goal) {
@@ -313,7 +309,7 @@ public final class ClickGuiScreen extends Screen {
         double over = motion(hoverMotions, key, hover(bodyX, y, bodyW, 48) ? 1 : 0), op = LavaVisualClient.config().menuOpacity;
         int ac = accent(), ac2 = accent2();
         double lit = motion(litMotions, key, enabled ? 1 : 0);
-        int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.35) : 0xFFFFFF;
+        int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.55) : 0xFFFFFF;
         UiDraw.glass(g, bodyX, y, bodyW, 48, 8, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
                 UiDraw.alpha(rim, 0.06 + 0.10 * over + 0.20 * lit), op);
         if (lit > 0.01) {
@@ -328,8 +324,8 @@ public final class ClickGuiScreen extends Screen {
         text(g, description, bodyX + 44, y + 28, 0xFF9AA1AE, bodyW - 44 - 12);
         double on = toggleMotion(key, enabled), onC = Math.clamp(on, 0, 1);
         int tx = bodyX + bodyW - (settings == null ? 43 : 65);
-        if (onC > 0.02) UiDraw.roundH(g, tx - 2, y + 7, 34, 18, 9, UiDraw.alpha(ac, 0.2 * onC), UiDraw.alpha(ac2, 0.2 * onC));
-        UiDraw.roundH(g, tx, y + 9, 30, 14, 7, blend(0x393E47, ac, onC), blend(0x393E47, ac2, onC));
+        if (onC > 0.02) UiDraw.round(g, tx - 2, y + 7, 34, 18, 9, UiDraw.alpha(ac, 0.18 * onC));
+        UiDraw.round(g, tx, y + 9, 30, 14, 7, blend(0x393E47, ac, onC));
         if (onC > 0.4) UiDraw.round(g, knobOrbit(tx, on), y + 11, 10, 10, 5, UiDraw.alpha(UiDraw.mix(ac, ac2, onC), 0.35 * onC));
         int knob = knobOrbit(tx, on);
         UiDraw.round(g, knob, y + 12, 10, 10, 5, 0x50000000);
@@ -393,7 +389,7 @@ public final class ClickGuiScreen extends Screen {
         int ac = accent(), ac2 = accent2();
         g.fillGradient(0, 0, canvasW, canvasH / 3, UiDraw.alpha(0x05070B, 0.28 * enter), 0x00000000);
         g.fillGradient(0, canvasH * 2 / 3, canvasW, canvasH, 0x00000000, UiDraw.alpha(0x05070B, 0.38 * enter));
-        if (c.animations) embers(g, canvasW, canvasH, now, ac, ac2, enter);
+        if (c.animations) snow(g, canvasW, canvasH, now, enter);
         panelW = Math.min(600, canvasW - 24); panelH = Math.min(360, canvasH - 24);
         freeW = Math.max(0, canvasW - panelW); freeH = Math.max(0, canvasH - panelH);
         left = (int) Math.round(freeW * c.menuX); top = (int) Math.round(freeH * c.menuY) + (int) ((1 - enter) * 6);
@@ -411,17 +407,13 @@ public final class ClickGuiScreen extends Screen {
             UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.2 * enter);
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
-        UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.045), UiDraw.mix(menuBg, 0x000000, 0.18),
-                UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.30), 0.55), c.menuOpacity);
-        // Depth of the plate: a warm glow in the top-left corner, a cool one in the bottom-right, and a rim light
-        // along the top edge, so the panel reads as a pane of dark glass instead of a flat rectangle.
-        UiDraw.glowDisc(g, left + 30, top + 4, 130, UiDraw.alpha(ac, 0.05 * c.menuOpacity));
-        UiDraw.glowDisc(g, left + panelW - 24, top + panelH, 160, UiDraw.alpha(ac2, 0.04 * c.menuOpacity));
+        UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.06), UiDraw.mix(menuBg, 0x000000, 0.22),
+                UiDraw.alpha(0xEAF6FF, 0.32), c.menuOpacity);
         UiDraw.glass(g, left + 4, top + 4, side - 6, panelH - 8, 8, UiDraw.mix(menuBg, 0x000000, 0.38), UiDraw.mix(menuBg, 0x000000, 0.52),
                 UiDraw.alpha(0xFFFFFF, 0.06), c.menuOpacity * 0.85);
-        g.fillGradient(left + side + 2, top + 1, left + panelW - 10, top + 46, UiDraw.alpha(ac, 0.10), UiDraw.alpha(ac, 0));
-        g.fillGradient(left + side + 2, top + panelH - 46, left + panelW - 10, top + panelH - 1, UiDraw.alpha(ac2, 0.05), UiDraw.alpha(ac2, 0));
-        g.fillGradient(left + side, top + 15, left + side + 1, top + panelH - 15, UiDraw.alpha(ac, 0.5), UiDraw.alpha(ac2, 0.12));
+        // Frost along the top edge; the divider is a plain pale line.
+        g.fillGradient(left + side + 2, top + 1, left + panelW - 10, top + 30, UiDraw.alpha(0xFFFFFF, 0.05), 0x00000000);
+        g.fillGradient(left + side, top + 15, left + side + 1, top + panelH - 15, UiDraw.alpha(0xFFFFFF, 0.16), UiDraw.alpha(0xFFFFFF, 0.04));
         // Brand: the LV logo (pixel-exact texture) over a warm glow, and the name in the theme gradient.
         int sideCx = left + 4 + (side - 6) / 2, logoW = Logo.width(false);
         UiDraw.roundV(g, left + 4, top + 4, side - 6, 62, 8, UiDraw.alpha(ac, 0.13), UiDraw.alpha(ac2, 0));
@@ -464,7 +456,6 @@ public final class ClickGuiScreen extends Screen {
         String heading = searching ? "Поиск" : selected == null ? TABS[page] : selected.equals("crosshair") ? "Прицел" : selected.equals("hat") ? "Шляпы" : selected.equals("wings") ? "Крылья" : SUBPAGES.containsKey(selected) ? SUBPAGES.get(selected) : HudRenderer.title(selected);
         searchW = Math.max(70, Math.min(150, bodyW / 2 - 20)); searchX = left + panelW - 58 - searchW; searchY = top + 11;
         UiDraw.roundV(g, bodyX - 9, top + 18, 3, 12, 1, ac, ac2);
-        UiDraw.glowDisc(g, bodyX + 30, top + 24, 66, UiDraw.alpha(ac, 0.07));
         headingText(g, heading, bodyX, top + 17, searchX - bodyX - 10, ac, ac2);
         searchField(g, ac, ac2);
         boolean grab = moving || grabZone(mx, my);

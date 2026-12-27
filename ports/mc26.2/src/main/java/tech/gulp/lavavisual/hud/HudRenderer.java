@@ -340,7 +340,7 @@ public final class HudRenderer {
             int pillX = (int) Math.round(cx - pillW / 2), pillY = (int) Math.round(topY - pillH / 2);
             int pw = (int) Math.round(pillW), ph = (int) Math.round(pillH);
             UiDraw.glass(g, pillX, pillY, pw, ph, Math.min(ph / 2, (int) Math.round(10 * size)),
-                    UiDraw.mix(0x14161D, ac, 0.08), 0x0C0E13, UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.35), 0.38 * enter), 0.85 * enter);
+                    UiDraw.mix(0x14161D, ac, 0.08), 0x0C0E13, UiDraw.alpha(0xEAF6FF, 0.34 * enter), 0.85 * enter);
             int textY = pillY + (int) Math.round(4 * size);
             lyricText(g, mc.font, lyricsText, cx, textY, k, UiDraw.alpha(0xF4F6FA, enter), Face.BOLD);
             if (at >= 0) {
@@ -369,9 +369,9 @@ public final class HudRenderer {
             UiDraw.round(g, x, y + 2, w, h, radius, UiDraw.alpha(0, opacity * 0.22));
         }
         UiDraw.glass(g, x, y, w, h, radius, UiDraw.mix(PANEL, 0xFFFFFF, 0.06), UiDraw.mix(PANEL, 0x000000, 0.10),
-                UiDraw.alpha(UiDraw.mix(accent2, 0xFFFFFF, 0.25), 0.35 * Math.max(0.4, opacity)), opacity);
+                UiDraw.alpha(0xEAF6FF, 0.28 * Math.max(0.4, opacity)), opacity);
         double line = 0.9 * Math.max(0.45, opacity);
-        UiDraw.roundH(g, x + radius + 1, y + 1, Math.max(1, w - radius * 2 - 2), 1, 0, UiDraw.alpha(accent, line), UiDraw.alpha(accent2, line));
+        UiDraw.roundH(g, x + radius + 1, y + 1, Math.max(1, w - radius * 2 - 2), 1, 0, UiDraw.alpha(UiDraw.mix(accent, 0xFFFFFF, 0.35), line), UiDraw.alpha(UiDraw.mix(accent, 0xFFFFFF, 0.35), line));
     }
     private static int durability(double ratio) { return ratio > 0.5 ? 0xFF7ADB6A : ratio > 0.25 ? 0xFFE0C14C : 0xFFE06A4C; }
 

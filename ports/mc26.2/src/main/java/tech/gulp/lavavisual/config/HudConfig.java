@@ -22,12 +22,12 @@ public final class HudConfig {
     /** Thrown things that can leave a trail (ProjectileTrails.NAMES in the same order). */
     public static final List<String> PROJECTILE_IDS = List.of("pearl", "arrow", "trident", "snowball", "egg", "potion", "bottle", "firework", "wind", "eye");
     public int schemaVersion = SCHEMA;
-    /** Theme: accent and second gradient colour. Default = the logo's lava orange to amethyst. */
-    public int rgb = 0xFF6A2B, rgb2 = 0xA77BFF;
+    /** Theme: accent and second gradient colour. Default = frost blue. */
+    public int rgb = 0x8CCBF5, rgb2 = 0x3E6FB0;
     /** 0 = config with single-colour themes; see {@link #sanitize()}. */
     public int styleVersion;
-    public static final String[] THEME_NAMES = {"LavaVisual", "Лава", "Мята", "Океан", "Неон", "Золото", "Роза", "Закат", "Лёд"};
-    public static final int[][] THEMES = {{0xFF6A2B, 0xA77BFF}, {0xFF5A36, 0xFFC233}, {0x85F56A, 0x2CE0C8}, {0x36C8FF, 0x4C6BFF},
+    public static final String[] THEME_NAMES = {"Мороз", "Лава", "Мята", "Океан", "Неон", "Золото", "Роза", "Закат", "Лёд"};
+    public static final int[][] THEMES = {{0x8CCBF5, 0x3E6FB0}, {0xFF5A36, 0xFFC233}, {0x85F56A, 0x2CE0C8}, {0x36C8FF, 0x4C6BFF},
             {0xB45CFF, 0xFF5C9A}, {0xFFC233, 0xFF7A3C}, {0xFF5C9A, 0xFFB36B}, {0xFF8A3C, 0xFF3D7F}, {0x9BE7FF, 0xC7B8FF}};
     public boolean shadows = true, animations = true;
     /** Nearly broken gear breathes red in the HUD; the warning can be switched off here. */
@@ -77,7 +77,7 @@ public final class HudConfig {
     public boolean noCooldownDip = true;
     public boolean killSoundEnabled;
     public double killVolume = 0.65;
-    public double menuScale = 0.8, menuOpacity = 0.9, menuDim = 0.12;
+    public double menuScale = 0.8, menuOpacity = 0.55, menuDim = 0.12;
     public boolean markerEnabled, skyEnabled, fpsBoost;
     /** Camera: zoom and FreeLook while their keys are held (CameraControl). */
     public boolean zoomEnabled = true, zoomSmooth = true, zoomSlowMouse = true, freeLookEnabled = true;
@@ -295,7 +295,7 @@ public final class HudConfig {
         crosshairScale = bounded(crosshairScale, 0.6, 2, 1);
         crosshairOpacity = bounded(crosshairOpacity, 0.2, 1, 1);
         menuScale = bounded(menuScale, 0.6, 1.2, 0.8);
-        menuOpacity = bounded(menuOpacity, 0.25, 1, 0.9); menuDim = bounded(menuDim, 0, 0.65, 0.12);
+        menuOpacity = bounded(menuOpacity, 0.25, 1, 0.55); menuDim = bounded(menuDim, 0, 0.65, 0.12);
         swingStyle = Math.floorMod(swingStyle, 7); particleShape = Math.floorMod(particleShape, 3); particlePattern = Math.floorMod(particlePattern, 3);
         espStyle = Math.floorMod(espStyle, 5); fireHeight = bounded(fireHeight, 0, 1, 1);
         markerShape = Math.floorMod(markerShape, 2); markerDuration = bounded(markerDuration, 1, 3, 2);
