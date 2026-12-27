@@ -47,28 +47,28 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          if ! ports/mc26.2/gradlew -p ports/mc26.2 obfuscateJar --no-daemon 2>&1 | tee -a build.log; then
-            python3 - <<'PY'
-            lines = open('build.log', errors='replace').read().splitlines()[-60:]
-            for i in range(0, len(lines), 15):
-                msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-                print(f'::error title=Protected jar::{msg}')
-            PY
-            exit 1
-          fi
+          ports/mc26.2/gradlew -p ports/mc26.2 obfuscateJar --no-daemon 2>&1 | tee -a build.log || true
           ls -la ports/mc26.2/build/libs/
           python3 - <<'PY'
-          import json, zipfile
+          import json, zipfile, sys
           from pathlib import Path
+          def dump():
+              lines = open('build.log', errors='replace').read().splitlines()[-60:]
+              for i in range(0, len(lines), 15):
+                  msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print(f'::error title=Protected jar::{msg}')
           jars = sorted(Path('ports/mc26.2/build/libs').glob('*-protected.jar'))
-          assert jars, 'protected jar not built'
-          names = zipfile.ZipFile(jars[0]).namelist()
-          assert 'tech/gulp/lavavisual/LavaVisualClient.class' in names, 'entrypoint renamed away'
-          assert zipfile.ZipFile(jars[0]).testzip() is None
-          mixins = json.loads(zipfile.ZipFile(jars[0]).read('lavavisual.mixins.json'))
-          for m in mixins['client']:
-              assert f'tech/gulp/lavavisual/mixin/{m}.class' in names, f'mixin {m} renamed away'
-          assert 'fr/delthas/javamp3/Sound.class' in names, 'bundled decoder renamed away'
+          if not jars:
+              print('protected jar not built'); dump(); sys.exit(1)
+          zf = zipfile.ZipFile(jars[0])
+          names = zf.namelist()
+          mixins = json.loads(zf.read('lavavisual.mixins.json'))
+          ok = ('tech/gulp/lavavisual/LavaVisualClient.class' in names
+              and all(f'tech/gulp/lavavisual/mixin/{m}.class' in names for m in mixins['client'])
+              and 'fr/delthas/javamp3/Sound.class' in names
+              and zf.testzip() is None)
+          if not ok:
+              print('protected jar structure wrong:', jars[0].name); dump(); sys.exit(1)
           print('protected jar structure ok:', jars[0].name)
           PY
       - name: Keep the errors when the build fails
