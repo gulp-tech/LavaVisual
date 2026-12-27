@@ -1,0 +1,176 @@
+name: Build LavaVisual 26.2 standalone
+on:
+  push:
+    paths: ['ports/mc26.2/**', 'tools/client_smoke.py', 'tools/ci_run.sh', 'tools/make_client.py', 'tools/make_hats.py', 'tools/check_fit.py', '.github/workflows/mc26.2.yml']
+  workflow_dispatch:
+concurrency:
+  group: lavavisual-standalone-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Check that cosmetics stay outside the player model
+        run: python3 tools/check_fit.py
+      - name: Dump the API of this Minecraft version
+        run: |
+          set -o pipefail
+          ports/mc26.2/gradlew -p ports/mc26.2 classpathFile --no-daemon 2>&1 | tee build.log
+          cp=$(cat ports/mc26.2/build/compile-classpath.txt)
+          mkdir -p artifacts/debug
+          for c in 'net.minecraft.server.level.ClientInformation' 'net.minecraft.world.entity.Avatar' 'net.minecraft.world.entity.player.Player' 'net.minecraft.world.entity.player.PlayerModelPart' 'net.minecraft.client.Options' 'net.minecraft.client.Minecraft' 'net.minecraft.network.protocol.game.ServerboundClientInformationPacket' 'net.minecraft.client.multiplayer.PlayerInfo' 'net.minecraft.client.multiplayer.ClientPacketListener'; do
+            echo "=== $c" >> artifacts/debug/api-26.2.txt
+            javap -classpath "$cp" -p "$c" >> artifacts/debug/api-26.2.txt 2>&1 || true
+          done
+          wc -l artifacts/debug/api-26.2.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f artifacts/debug/api-26.2.txt && git commit -q -m 'API dump 26.2 [skip ci]' && git push -q origin "HEAD:$GITHUB_REF_NAME" || true
+      - name: Check the mixin targets against this version
+        run: |
+          ports/mc26.2/gradlew -p ports/mc26.2 classpathFile --no-daemon
+          python3 tools/check_mixins.py ports/mc26.2 "$(cat ports/mc26.2/build/compile-classpath.txt)" 2>&1 | tee -a build.log
+      - name: Build standalone JAR and run tests
+        run: |
+          set -o pipefail
+          bash tools/ci_run.sh ports/mc26.2/gradlew -p ports/mc26.2 build --no-daemon 2>&1 | tee build.log
+      - name: Build the protected jar
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ports/mc26.2/gradlew -p ports/mc26.2 obfuscateJar --no-daemon 2>&1 | tee -a build.log
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          jars = sorted(Path('ports/mc26.2/build/libs').glob('*-protected.jar'))
+          assert jars, 'protected jar not built'
+          names = zipfile.ZipFile(jars[0]).namelist()
+          assert 'tech/gulp/lavavisual/LavaVisualClient.class' in names, 'entrypoint renamed away'
+          assert zipfile.ZipFile(jars[0]).testzip() is None
+          mixins = json.loads(zipfile.ZipFile(jars[0]).read('lavavisual.mixins.json'))
+          for m in mixins['client']:
+              assert f'tech/gulp/lavavisual/mixin/{m}.class' in names, f'mixin {m} renamed away'
+          assert 'fr/delthas/javamp3/Sound.class' in names, 'bundled decoder renamed away'
+          print('protected jar structure ok:', jars[0].name)
+          PY
+      - name: Keep the errors when the build fails
+        if: failure() && github.event_name == 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --mixed "origin/$GITHUB_REF_NAME"
+          mkdir -p artifacts/debug
+          grep -E "error:|error;|cannot find symbol|symbol:|location:|^e: |FAILURE|What went wrong|MIXIN PROBLEM|javap failed|mixin descriptors|> " build.log | head -600 > artifacts/debug/mc26.2-errors.txt || true
+          git add -f artifacts/debug
+          git commit -q -m 'Build log [skip ci]' || exit 0
+          git push -q origin "HEAD:$GITHUB_REF_NAME" || true
+      - name: Install virtual display
+        run: sudo apt-get update -qq && sudo apt-get install -y xvfb libgl1-mesa-dri libasound2t64 libflite1 imagemagick
+      - name: Check client startup with Fabric Loader 0.19.3
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: python3 tools/client_smoke.py ports/mc26.2
+      - name: Keep the client log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-log
+          path: |
+            ports/mc26.2/build/client-smoke.log
+            ports/mc26.2/run/logs/latest.log
+          if-no-files-found: ignore
+      - name: Keep what the radio said
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --mixed "origin/$GITHUB_REF_NAME"
+          mkdir -p artifacts/debug
+          grep -E "LavaVisual smoke radio" ports/mc26.2/build/client-smoke.log > artifacts/debug/radio-26.2.txt || true
+          test -s artifacts/debug/radio-26.2.txt || echo "the smoke test did not get to the radio" > artifacts/debug/radio-26.2.txt
+          git add -f artifacts/debug/radio-26.2.txt
+          git commit -q -m 'Radio log [skip ci]' || exit 0
+          git push -q origin "HEAD:$GITHUB_REF_NAME" || true
+      - name: Verify standalone metadata
+        run: |
+          version=$(grep '^mod_version=' ports/mc26.2/gradle.properties | cut -d= -f2)
+          JAR="ports/mc26.2/build/libs/lavavisual-${version}.jar"
+          export JAR
+          python3 - <<'PY'
+          import json, os, zipfile
+          from pathlib import Path
+          log = Path('ports/mc26.2/build/client-smoke.log').read_text(errors='replace')
+          assert 'with Fabric Loader 0.19.3' in log, 'Wrong runtime loader version'
+          with zipfile.ZipFile(os.environ['JAR']) as jar:
+              m = json.loads(jar.read('fabric.mod.json'))
+              assert m['id'] == 'lavavisual'
+              assert m['depends']['minecraft'] == '26.2'
+              assert m['depends']['fabricloader'] == '>=0.19.3'
+              assert not m.get('jars'), 'Must not contain version adapters'
+              assert jar.testzip() is None
+              assert 'licenses/Inter-OFL.txt' in jar.namelist()
+              assert 'licenses/Kenney-CC0.txt' in jar.namelist()
+              assert 'licenses/Lucide-ISC.txt' in jar.namelist()
+              assert 'licenses/JavaMP3-MIT.txt' in jar.namelist() and 'licenses/Concentus-BSD.txt' in jar.namelist()
+              assert 'fr/delthas/javamp3/Sound.class' in jar.namelist(), 'MP3 decoder not bundled'
+              assert 'io/github/jaredmdobson/concentus/OpusDecoder.class' in jar.namelist(), 'Opus decoder not bundled'
+              fonts = [n for n in jar.namelist() if n.startswith('assets/lavavisual/font/') and n.endswith('.json')]
+              assert len(fonts) == 227, len(fonts)  # 226 UI faces + the name-tag logo
+              sounds = [name for name in jar.namelist() if name.endswith('.ogg')]
+              assert len(sounds) == 35, len(sounds)
+              for name in sounds:
+                  data = jar.read(name)
+                  header = data.index(b'\x01vorbis')
+                  assert data[header + 11] == 1, 'Positional audio must be mono'
+              assert m['icon'] == 'assets/lavavisual/icon.png' and m['icon'] in jar.namelist()
+              logos = [n for n in jar.namelist() if n.startswith('assets/lavavisual/textures/gui/logo/') and n.endswith('.png')]
+              assert len(logos) == 30, len(logos)
+              models = json.loads(jar.read('assets/lavavisual/hats.json'))
+              assert len(models['hats']) == 14 and len(models['wings']) == 5, (len(models['hats']), len(models.get('wings', [])))
+              assert len(models['capes']) == 6 and len(models['extras']) == 3, (len(models.get('capes', [])), len(models.get('extras', [])))
+              assert m['mixins'] == ['lavavisual.mixins.json']
+              mixins = json.loads(jar.read('lavavisual.mixins.json'))
+              assert set(mixins['client']) == {'AvatarMixin', 'CameraMixin', 'ClientClockManagerMixin', 'EntityRendererMixin', 'FramerateLimitTrackerMixin', 'GuiScreenMixin', 'HandViewMixin', 'InventoryFitMixin', 'ItemEntityRenderStateMixin', 'ItemEntityRendererMixin', 'LevelRendererMixin', 'MinecraftTitleMixin', 'MouseHandlerMixin', 'OptionsMixin', 'PlayerTabOverlayMixin', 'PongMixin', 'ScreenBackdropMixin', 'ScreenEffectRendererMixin', 'SoundManagerMixin'}
+              forbidden = ('BoxEsp', 'Tracers', 'Chams', 'LivingEntityRendererMixin', 'LavaRenderLayers')
+              assert not any(any(word in path for word in forbidden) for path in jar.namelist())
+          PY
+      - name: Resolve the built jar
+        id: jar
+        run: echo "path=$(ls ports/mc26.2/build/libs/*.jar | grep -v sources | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LavaVisual-1.0.1-mc26.2
+          path: ${{ steps.jar.outputs.path }}
+      - name: Publish tested JAR
+        if: github.event_name == 'push'
+        run: |
+          git pull --ff-only origin "$GITHUB_REF_NAME"
+          mkdir -p artifacts
+          version=$(grep '^mod_version=' ports/mc26.2/gradle.properties | cut -d= -f2)
+          rm -f artifacts/lavavisual-*-mc26.2.jar
+          cp "ports/mc26.2/build/libs/lavavisual-${version}.jar" artifacts/
+          ls ports/mc26.2/build/libs/*-protected.jar >/dev/null 2>&1 && cp ports/mc26.2/build/libs/lavavisual-${version}-protected.jar artifacts/ || true
+          rm -f artifacts/ui-*.png
+          test ! -f ports/mc26.2/build/ui-smoke.png || cp ports/mc26.2/build/ui-smoke.png artifacts/ui-1.0.png
+          for shot in ports/mc26.2/build/shot-*.png; do if [ -f "$shot" ]; then cp "$shot" "artifacts/ui-1.0-$(basename "$shot" .png | cut -c6-).png"; fi; done
+          rm -f artifacts/LavaVisual-Client-*mc26.2*
+          api=$(grep '^fabric_version=' ports/mc26.2/gradle.properties | cut -d= -f2)
+          api_jar=$(find ~/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api -name "fabric-api-${api}.jar" 2>/dev/null | head -1)
+          python3 tools/make_client.py "artifacts/lavavisual-${version}.jar" artifacts "$api_jar" ports/mc26.2
+          (cd artifacts && sha256sum *.jar *.mrpack *.zip > SHA256SUMS)
+          printf 'Source: %s\nBuild: https://github.com/%s/actions/runs/%s\nMinecraft: 26.2\nTested Fabric Loader: 0.19.3\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > artifacts/STANDALONE-26.2.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add artifacts/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish tested build [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME"

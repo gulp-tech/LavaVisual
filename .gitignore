@@ -1,0 +1,13 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+__pycache__/
+*.pyc
+
+# Референсы и черновики: не часть мода
+image-search/
