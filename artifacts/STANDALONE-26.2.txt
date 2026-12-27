@@ -1,4 +1,4 @@
-Source: f55e8cb2d83507f1dc352eeb75fe54b086dfc9ff
-Build: https://github.com/gulp-tech/LavaVisual/actions/runs/52161287331
+Source: e93eaf648db576f646fa36e21e59d89d9b4d181e
+Build: https://github.com/gulp-tech/LavaVisual/actions/runs/52162113908
 Minecraft: 26.2
 Tested Fabric Loader: 0.19.3
