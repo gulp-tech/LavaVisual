@@ -88,11 +88,16 @@ jobs:
       - name: Start screen recorder (manual runs only)
         if: github.event_name == 'workflow_dispatch'
         run: |
+          command -v ffmpeg >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp &
-          sleep 2
-          DISPLAY=:99 ffmpeg -y -f x11grab -framerate 30 -i :99 -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p /tmp/raw.mp4 > /tmp/rec.log 2>&1 &
-          echo $! > /tmp/rec.pid
-          sleep 1
+          for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X99 ] && break; sleep 0.5; done
+          for attempt in 1 2 3 4 5; do
+            DISPLAY=:99 ffmpeg -y -f x11grab -framerate 30 -i :99 -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p /tmp/raw.mp4 > /tmp/rec.log 2>&1 &
+            echo $! > /tmp/rec.pid
+            sleep 2
+            kill -0 $(cat /tmp/rec.pid) 2>/dev/null && break
+          done
+          if kill -0 $(cat /tmp/rec.pid) 2>/dev/null; then echo "::notice title=Recorder::alive pid=$(cat /tmp/rec.pid)"; else echo "::error title=Recorder::dead after start"; tail -20 /tmp/rec.log || true; fi
       - name: Check client startup with Fabric Loader 0.19.3
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -105,14 +110,26 @@ jobs:
           kill -INT $(cat /tmp/rec.pid) 2>/dev/null || true
           sleep 3
           kill -9 $(cat /tmp/rec.pid) 2>/dev/null || true
+          python3 - <<'PYEOF'
+          import os
+          lines = [f"raw.mp4 bytes={os.path.getsize('/tmp/raw.mp4')}" if os.path.exists('/tmp/raw.mp4') else "raw.mp4 MISSING"]
+          if os.path.exists('/tmp/rec.log'):
+              lines += open('/tmp/rec.log', errors='replace').read().splitlines()[-25:]
+          for i in range(0, len(lines), 15):
+              msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print(f'::notice title=Recorder::{msg}')
+          PYEOF
           ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/raw.mp4 || true
-          mkdir -p artifacts/debug
-          ffmpeg -y -i /tmp/raw.mp4 -vf "fps=1/5,scale=320:256,tile=6x20:margin=4:padding=4" -frames:v 1 artifacts/debug/contact-sheet.png || true
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add artifacts/debug/contact-sheet.png
-          git diff --cached --quiet || git commit -m 'Contact sheet [skip ci]'
-          git push origin "HEAD:$GITHUB_REF_NAME" || true
+          mkdir -p artifacts/debug /tmp/thumbs
+          ffmpeg -y -i /tmp/raw.mp4 -vf "fps=1/6,scale=320:256" -vsync vfr /tmp/thumbs/t%03d.png || true
+          montage /tmp/thumbs/t*.png -tile 6x -geometry +4+4 artifacts/debug/contact-sheet.png || true
+          if [ -f artifacts/debug/contact-sheet.png ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add artifacts/debug/contact-sheet.png
+            git diff --cached --quiet || git commit -m 'Contact sheet [skip ci]'
+            git push origin "HEAD:$GITHUB_REF_NAME" || true
+          fi
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && always()
         with:
