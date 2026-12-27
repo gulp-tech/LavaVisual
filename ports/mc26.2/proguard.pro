@@ -2,6 +2,7 @@
 -dontshrink
 -dontoptimize
 -dontwarn
+-ignorewarnings
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -repackageclasses 'v'
 

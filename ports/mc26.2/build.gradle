@@ -69,7 +69,15 @@ tasks.register('obfuscateJar', JavaExec) {
         cfg << "-injars ${jarFile.absolutePath}\n"
         cfg << "-outjars ${outJar.get().asFile.absolutePath}\n"
         def libs = new ArrayList<>(sourceSets.main.compileClasspath.files)
-        libs.add(new File(System.getProperty('java.home'), 'jmods/java.base.jmod'))
+        // The JDK running Gradle does not always ship jmods/ (seen on CI runners);
+        // look in every plausible JDK home and print what was found for the log.
+        def jmodCandidates = new ArrayList<File>()
+        jmodCandidates.add(new File(System.getProperty('java.home'), 'jmods/java.base.jmod'))
+        if (System.getenv('JAVA_HOME') != null) jmodCandidates.add(new File(System.getenv('JAVA_HOME'), 'jmods/java.base.jmod'))
+        new File('/usr/lib/jvm').listFiles()?.each { jmodCandidates.add(new File(it, 'jmods/java.base.jmod')) }
+        def baseJmod = jmodCandidates.find { it.exists() }
+        println "PROGUARD-JMOD java.home=${System.getProperty('java.home')} found=${baseJmod}"
+        if (baseJmod != null) libs.add(baseJmod)
         libs.each { cfg << "-libraryjars ${it.absolutePath}${it.name.endsWith('.jmod') ? '(!**.jar;!module-info.class)' : ''}\n" }
         cfg << file('proguard.pro').text
         runConfig.get().asFile.text = cfg.toString()

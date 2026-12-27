@@ -53,7 +53,8 @@ jobs:
           import json, zipfile, sys
           from pathlib import Path
           def dump():
-              lines = open('build.log', errors='replace').read().splitlines()[-60:]
+              all_lines = open('build.log', errors='replace').read().splitlines()
+              lines = [l for l in all_lines if 'PROGUARD-' in l or "Can't read" in l] + all_lines[-45:]
               for i in range(0, len(lines), 15):
                   msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
                   print(f'::error title=Protected jar::{msg}')
