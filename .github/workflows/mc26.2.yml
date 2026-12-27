@@ -98,6 +98,12 @@ jobs:
             kill -0 $(cat /tmp/rec.pid) 2>/dev/null && break
           done
           if kill -0 $(cat /tmp/rec.pid) 2>/dev/null; then echo "::notice title=Recorder::alive pid=$(cat /tmp/rec.pid)"; else echo "::error title=Recorder::dead after start"; tail -20 /tmp/rec.log || true; fi
+          command -v xwininfo >/dev/null 2>&1 || sudo apt-get install -y -qq x11-utils
+          mkdir -p /tmp/iframes
+          ( while :; do DISPLAY=:99 import -window root /tmp/iframes/f$(date +%s%N).png 2>/dev/null; sleep 1; done ) &
+          echo $! > /tmp/if.pid
+          ( while :; do echo "=== $(date +%T) ==="; DISPLAY=:99 xwininfo -root -tree 2>/dev/null | head -25; sleep 15; done > /tmp/xwin.log 2>&1 ) &
+          echo $! > /tmp/xw.pid
       - name: Check client startup with Fabric Loader 0.19.3
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -108,13 +114,18 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && always()
         run: |
           kill -INT $(cat /tmp/rec.pid) 2>/dev/null || true
+          kill $(cat /tmp/if.pid) $(cat /tmp/xw.pid) 2>/dev/null || true
           sleep 3
           kill -9 $(cat /tmp/rec.pid) 2>/dev/null || true
           python3 - <<'PYEOF'
           import os
-          lines = [f"raw.mp4 bytes={os.path.getsize('/tmp/raw.mp4')}" if os.path.exists('/tmp/raw.mp4') else "raw.mp4 MISSING"]
+          import glob as _g
+          lines = [f"raw.mp4 bytes={os.path.getsize('/tmp/raw.mp4')}" if os.path.exists('/tmp/raw.mp4') else "raw.mp4 MISSING",
+                   f"iframes={len(_g.glob('/tmp/iframes/*.png'))} smoke-shots={[(os.path.basename(p), os.path.getsize(p)) for p in sorted(_g.glob('ports/mc26.2/build/*.png'))[:6]]}"]
           if os.path.exists('/tmp/rec.log'):
-              lines += open('/tmp/rec.log', errors='replace').read().splitlines()[-25:]
+              lines += ['RECLOG:'] + open('/tmp/rec.log', errors='replace').read().splitlines()[-12:]
+          if os.path.exists('/tmp/xwin.log'):
+              lines += ['XWIN:'] + open('/tmp/xwin.log', errors='replace').read().splitlines()[-30:]
           for i in range(0, len(lines), 15):
               msg = '\n'.join(lines[i:i+15]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
               print(f'::notice title=Recorder::{msg}')
@@ -123,13 +134,14 @@ jobs:
           mkdir -p artifacts/debug /tmp/thumbs
           ffmpeg -y -i /tmp/raw.mp4 -vf "fps=1/6,scale=320:256" -vsync vfr /tmp/thumbs/t%03d.png || true
           montage /tmp/thumbs/t*.png -tile 6x -geometry +4+4 artifacts/debug/contact-sheet.png || true
-          if [ -f artifacts/debug/contact-sheet.png ]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add artifacts/debug/contact-sheet.png
-            git diff --cached --quiet || git commit -m 'Contact sheet [skip ci]'
-            git push origin "HEAD:$GITHUB_REF_NAME" || true
-          fi
+          montage $(ls /tmp/iframes/*.png 2>/dev/null | awk 'NR%15==1') -tile 6x -geometry +4+4 artifacts/debug/contact-sheet2.png || true
+          cp /tmp/xwin.log artifacts/debug/xwin.log 2>/dev/null || true
+          ls ports/mc26.2/build/shot-*.png >/dev/null 2>&1 && cp $(ls ports/mc26.2/build/shot-*.png | head -1) artifacts/debug/smoke-shot.png || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add artifacts/debug/contact-sheet.png artifacts/debug/contact-sheet2.png artifacts/debug/xwin.log artifacts/debug/smoke-shot.png 2>/dev/null || true
+          git diff --cached --quiet || git commit -m 'Contact sheet [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME" || true
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && always()
         with:
