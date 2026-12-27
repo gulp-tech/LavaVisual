@@ -23,6 +23,7 @@ public final class Covers {
     // Result of the background decode, handed over to the game thread (which uploads it).
     private static NativeImage ready;
     private static Path readyFor;
+    private static int readyDom = -1;
     private static final java.util.concurrent.ExecutorService WORKER = java.util.concurrent.Executors.newSingleThreadExecutor(task -> {
         Thread thread = new Thread(task, "LavaVisual covers");
         thread.setDaemon(true);
@@ -40,9 +41,13 @@ public final class Covers {
             Path file = loaded;
             WORKER.execute(() -> {
                 NativeImage image = null;
+                int dom = -1;
                 try {
                     byte[] bytes = find(file);
-                    image = bytes == null ? null : decode(bytes);
+                    if (bytes != null) {
+                        image = decode(bytes);
+                        if (image != null) dom = dominant(bytes);
+                    }
                 } catch (RuntimeException | LinkageError error) {
                     LavaVisual.LOGGER.warn("LavaVisual: cannot read the cover of {}", file.getFileName(), error);
                 }
@@ -50,14 +55,26 @@ public final class Covers {
                     if (ready != null) ready.close(); // an older result nobody picked up
                     ready = image;
                     readyFor = file;
+                    readyDom = dom;
                 }
             });
         }
         NativeImage image;
         Path file;
+        int dom;
         synchronized (Covers.class) {
-            image = ready; file = readyFor;
-            ready = null; readyFor = null;
+            image = ready; file = readyFor; dom = readyDom;
+            ready = null; readyFor = null; readyDom = -1;
+        }
+        if (file != null && file.equals(loaded)) {
+            // The menu accent follows the artwork when the user turned that on (HudConfig checks the flag).
+            try {
+                var cfg = tech.gulp.lavavisual.LavaVisualClient.config();
+                if (cfg != null) {
+                    cfg.musicRgbSet = dom >= 0;
+                    if (dom >= 0) cfg.musicRgb = dom & 0xFFFFFF;
+                }
+            } catch (RuntimeException ignored) { }
         }
         if (file != null) {
             if (image != null && file.equals(loaded)) {
@@ -86,6 +103,36 @@ public final class Covers {
         }
         return null;
     }
+    /** Average saturated colour of the cover as RGB, or -1 when there is none. Worker thread only. */
+    private static int dominant(byte[] bytes) {
+        ByteBuffer data = MemoryUtil.memAlloc(bytes.length);
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            data.put(bytes).flip();
+            IntBuffer w = stack.mallocInt(1), h = stack.mallocInt(1), comp = stack.mallocInt(1);
+            ByteBuffer rgba = STBImage.stbi_load_from_memory(data, w, h, comp, 4);
+            if (rgba == null) return -1;
+            try {
+                int width = w.get(0), height = h.get(0), step = Math.max(1, Math.min(width, height) / 48);
+                long r = 0, g = 0, b = 0, n = 0, sr = 0, sg = 0, sb = 0, sn = 0;
+                for (int y = 0; y < height; y += step) for (int x = 0; x < width; x += step) {
+                    int i = (y * width + x) * 4;
+                    int pr = rgba.get(i) & 255, pg = rgba.get(i + 1) & 255, pb = rgba.get(i + 2) & 255;
+                    r += pr; g += pg; b += pb; n++;
+                    int mx = Math.max(pr, Math.max(pg, pb)), mn = Math.min(pr, Math.min(pg, pb));
+                    if (mx - mn > 36 && mx > 60) { sr += pr; sg += pg; sb += pb; sn++; }
+                }
+                if (n == 0) return -1;
+                long R = sn >= 8 ? sr / sn : r / n, G = sn >= 8 ? sg / sn : g / n, B = sn >= 8 ? sb / sn : b / n;
+                int rr = (int) Math.min(255, R * 0.88 + 28), gg = (int) Math.min(255, G * 0.88 + 28), bb = (int) Math.min(255, B * 0.88 + 28);
+                return rr << 16 | gg << 8 | bb;
+            } finally {
+                STBImage.stbi_image_free(rgba);
+            }
+        } finally {
+            MemoryUtil.memFree(data);
+        }
+    }
+
     /** Any STB-readable image -> centre-cropped, box-filtered 64x64 ARGB. */
     private static NativeImage decode(byte[] bytes) {
         ByteBuffer data = MemoryUtil.memAlloc(bytes.length);

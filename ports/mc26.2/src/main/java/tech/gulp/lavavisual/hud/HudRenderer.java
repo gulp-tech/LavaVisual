@@ -108,6 +108,12 @@ public final class HudRenderer {
         Minecraft mc = Minecraft.getInstance();
         PANEL = c.color("hud_bg") & 0xFFFFFF;
         if (!edit && (mc.player == null || mc.gui.screen() instanceof tech.gulp.lavavisual.ui.HudEditorScreen)) return;
+        if (!edit && c.cinematic) {
+            int sw = mc.getWindow().getGuiScaledWidth(), sh = mc.getWindow().getGuiScaledHeight(), bar = Math.max(16, sh / 9);
+            g.fillGradient(0, 0, sw, bar, 0xF2000000, 0x00000000);
+            g.fillGradient(0, sh - bar, sw, sh, 0x00000000, 0xF2000000);
+            return;
+        }
         if (!edit) {
             toast(g, mc);
             if (LavaVisualClient.STATE.hudHidden) return;

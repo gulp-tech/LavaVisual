@@ -24,11 +24,28 @@ public final class HudConfig {
     public int schemaVersion = SCHEMA;
     /** Theme: accent and second gradient colour. Default = frost blue. */
     public int rgb = 0x8CCBF5, rgb2 = 0x3E6FB0;
+    /** Accent follows the current track's cover: dominant colour, refreshed by Covers on track change. */
+    public boolean musicAccent;
+    public int musicRgb;
+    public boolean musicRgbSet;
+    /** Cinematic mode: HUD hidden, letterbox bars top and bottom. */
+    public boolean cinematic;
     /** 0 = config with single-colour themes; see {@link #sanitize()}. */
     public int styleVersion;
     public static final String[] THEME_NAMES = {"Мороз", "Лава", "Мята", "Океан", "Неон", "Золото", "Роза", "Закат", "Лёд"};
     public static final int[][] THEMES = {{0x8CCBF5, 0x3E6FB0}, {0xFF5A36, 0xFFC233}, {0x85F56A, 0x2CE0C8}, {0x36C8FF, 0x4C6BFF},
             {0xB45CFF, 0xFF5C9A}, {0xFFC233, 0xFF7A3C}, {0xFF5C9A, 0xFFB36B}, {0xFF8A3C, 0xFF3D7F}, {0x9BE7FF, 0xC7B8FF}};
+    /** One-click looks in the Interface page: theme, transparency, scale and shadows. Widgets are untouched. */
+    public static final String[] PRESET_NAMES = {"Мороз", "Чистый лёд", "Тёмное стекло", "Минимализм"};
+    public void applyPreset(int i) {
+        switch (Math.clamp(i, 0, PRESET_NAMES.length - 1)) {
+            case 0 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.55; menuDim = 0.12; menuScale = 0.8; shadows = true; animations = true; }
+            case 1 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.15; menuDim = 0.04; menuScale = 0.8; shadows = false; animations = true; }
+            case 2 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.94; menuDim = 0.30; menuScale = 0.85; shadows = true; animations = true; }
+            default -> { rgb = 0x9AA3B2; rgb2 = 0x6B7280; menuOpacity = 0.70; menuDim = 0.08; menuScale = 0.7; shadows = false; animations = false; }
+        }
+        sanitize();
+    }
     public boolean shadows = true, animations = true;
     /** Nearly broken gear breathes red in the HUD; the warning can be switched off here. */
     public boolean durabilityWarn = true;
@@ -182,6 +199,7 @@ public final class HudConfig {
             return 0xFF000000 | ColorMath.hsv(ChromaClock.phase(chromaSpeed), 0.72, 1);
         }
         Integer custom = colors == null ? null : colors.get(key);
+        if (custom == null && musicAccent && musicRgbSet && (key.equals("menu") || key.equals("music"))) return 0xFF000000 | musicRgb;
         return 0xFF000000 | (custom != null ? custom : defaultColor(key, rgb));
     }
     public int accent2() { return 0xFF000000 | rgb2; }
@@ -193,6 +211,7 @@ public final class HudConfig {
         }
         Integer custom = colors == null ? null : colors.get(key);
         if (custom != null) return 0xFF000000 | ColorMath.companion(custom);
+        if (musicAccent && musicRgbSet && (key.equals("menu") || key.equals("music"))) return 0xFF000000 | ColorMath.companion(musicRgb);
         return 0xFF000000 | (key.equals("menu_bg") || key.equals("hud_bg") ? defaultColor(key, rgb) : rgb2);
     }
     public boolean customColor(String key) { return colors != null && colors.containsKey(key); }
@@ -271,6 +290,7 @@ public final class HudConfig {
         if (radioDetected == null) radioDetected = "";
         if (radioRegion == null) radioRegion = "";
         rgb = Math.max(0, Math.min(0xFFFFFF, rgb));
+        musicRgb = Math.max(0, Math.min(0xFFFFFF, musicRgb));
         rgb2 = Math.max(0, Math.min(0xFFFFFF, rgb2));
         if (styleVersion < 1) {
             // Themes are two-colour gradients; an untouched single-colour default moves to the logo theme.
@@ -295,7 +315,7 @@ public final class HudConfig {
         crosshairScale = bounded(crosshairScale, 0.6, 2, 1);
         crosshairOpacity = bounded(crosshairOpacity, 0.2, 1, 1);
         menuScale = bounded(menuScale, 0.6, 1.2, 0.8);
-        menuOpacity = bounded(menuOpacity, 0.25, 1, 0.55); menuDim = bounded(menuDim, 0, 0.65, 0.12);
+        menuOpacity = bounded(menuOpacity, 0, 1, 0.55); menuDim = bounded(menuDim, 0, 0.65, 0.12);
         swingStyle = Math.floorMod(swingStyle, 7); particleShape = Math.floorMod(particleShape, 3); particlePattern = Math.floorMod(particlePattern, 3);
         espStyle = Math.floorMod(espStyle, 5); fireHeight = bounded(fireHeight, 0, 1, 1);
         markerShape = Math.floorMod(markerShape, 2); markerDuration = bounded(markerDuration, 1, 3, 2);

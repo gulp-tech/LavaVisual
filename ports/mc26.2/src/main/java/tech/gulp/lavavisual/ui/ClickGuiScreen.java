@@ -403,8 +403,9 @@ public final class ClickGuiScreen extends Screen {
             g.pose().translate(-(left + panelW / 2f), -(top + panelH / 2f));
         }
         if (c.shadows) {
-            UiDraw.shadow(g, left, top, panelW, panelH, 10, 7, 3, 0.5 * enter);
-            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.2 * enter);
+            double fade = Math.pow(c.menuOpacity, 0.5);
+            UiDraw.shadow(g, left, top, panelW, panelH, 10, 7, 3, 0.5 * enter * fade);
+            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.2 * enter * fade);
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
         UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.06), UiDraw.mix(menuBg, 0x000000, 0.22),
@@ -529,7 +530,7 @@ public final class ClickGuiScreen extends Screen {
         double focus = motion(hoverMotions, "search", searchFocused ? 1 : 0);
         if (focus > 0.02) UiDraw.roundH(g, x - 1, y - 1, w + 2, h + 2, 8, UiDraw.alpha(ac, 0.75 * focus), UiDraw.alpha(ac2, 0.75 * focus));
         UiDraw.glass(g, x, y, w, h, 7, searchFocused ? 0x16181E : over ? 0x262A32 : 0x1D2026, searchFocused ? 0x111318 : over ? 0x1D2026 : 0x15171C,
-                UiDraw.alpha(0xFFFFFF, searchFocused ? 0.14 : over ? 0.10 : 0.05), 1);
+                UiDraw.alpha(0xFFFFFF, searchFocused ? 0.14 : over ? 0.10 : 0.05), LavaVisualClient.config().menuOpacity);
         boolean active = searchFocused || !query.isEmpty();
         UiFont.icon(g, font, Icons.SEARCH, x + 7, y + 6, active ? 0xFF000000 | UiDraw.mix(ac, 0xFFFFFF, 0.35) : over ? 0xFFAEB6C4 : 0xFF6B7280);
         int tx = x + 22, room = w - 22 - (query.isEmpty() ? 6 : 20), caretX = tx;
@@ -1036,6 +1037,7 @@ public final class ClickGuiScreen extends Screen {
         toggle(g, "music", "HUD музыки", "Обложка или диск, трек, время, предыдущий и следующий", w.visible, () -> { w.visible = !w.visible; changed(); }, () -> select("music"));
         toggle(g, "music_auto", "Скрывать без музыки", "HUD виден, только пока трек играет или на паузе", c.musicHudAuto, () -> { c.musicHudAuto = !c.musicHudAuto; changed(); }, null);
         toggle(g, "lyrics", "Слова песни", "Слова песни плашкой внизу экрана, ищутся сами", c.lyricsOn, () -> { c.lyricsOn = !c.lyricsOn; changed(); }, null);
+        toggle(g, "music_accent", "Акцент от обложки", "Цвет темы берётся из картинки текущего трека", c.musicAccent, () -> { c.musicAccent = !c.musicAccent; changed(); }, null);
         if (c.lyricsOn) {
             toggle(g, "lyrics_online", "Искать слова сами", "Если рядом с треком нет .lrc, слова берутся с lrclib.net по названию и исполнителю", c.lyricsOnline, () -> { c.lyricsOnline = !c.lyricsOnline; tech.gulp.lavavisual.audio.Lyrics.forget(); changed(); }, null);
             slider(g, "Размер слов", c.lyricsSize, 0.5, 2, v -> c.lyricsSize = v, false);
@@ -1083,9 +1085,12 @@ public final class ClickGuiScreen extends Screen {
         note(g, "Шрифт HUD · Montserrat как у визуалов, Rubik мягче, Inter как в меню");
         chips(g, UiFont.FAMILIES, c.hudFont, i -> { c.hudFont = i; changed(); });
         slider(g, "Масштаб меню", c.menuScale, 0.6, 1.2, v -> c.menuScale = v, false);
-        slider(g, "Непрозрачность меню", c.menuOpacity, 0.25, 1, v -> c.menuOpacity = v, false);
+        slider(g, "Непрозрачность меню", c.menuOpacity, 0, 1, v -> c.menuOpacity = v, false);
         slider(g, "Затемнение мира", c.menuDim, 0, 0.65, v -> c.menuDim = v, false);
         button(g, Icons.PALETTE, "Цвета меню и всех модулей · вкладка «Цвета»", () -> navigate(PAGE_COLORS));
+        note(g, "Готовый вид · тема, прозрачность, масштаб и тени одним кликом");
+        chips(g, HudConfig.PRESET_NAMES, -1, i -> { c.applyPreset(i); changed(); });
+        toggle(g, "cinematic", "Кинорежим", "Скрывает HUD, чёрные полосы сверху и снизу", c.cinematic, () -> { c.cinematic = !c.cinematic; changed(); }, null);
         toggle(g, "shadows", "Тени панелей", "Мягкая глубина интерфейса", c.shadows, () -> { c.shadows = !c.shadows; changed(); }, null);
         toggle(g, "animations", "Анимации", "Плавные вкладки и переключатели", c.animations, () -> { c.animations = !c.animations; changed(); }, null);
         section(g, "Конфиги");

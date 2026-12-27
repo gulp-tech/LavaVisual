@@ -85,10 +85,41 @@ jobs:
           git push -q origin "HEAD:$GITHUB_REF_NAME" || true
       - name: Install virtual display
         run: sudo apt-get update -qq && sudo apt-get install -y xvfb libgl1-mesa-dri libasound2t64 libflite1 imagemagick
+      - name: Start screen recorder (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp &
+          sleep 2
+          DISPLAY=:99 ffmpeg -y -f x11grab -framerate 30 -i :99 -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p /tmp/raw.mp4 > /tmp/rec.log 2>&1 &
+          echo $! > /tmp/rec.pid
+          sleep 1
       - name: Check client startup with Fabric Loader 0.19.3
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
+          LV_NO_XVFB: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          DISPLAY: ${{ github.event_name == 'workflow_dispatch' && ':99' || '' }}
         run: python3 tools/client_smoke.py ports/mc26.2
+      - name: Stop recorder, contact sheet (manual runs only)
+        if: github.event_name == 'workflow_dispatch' && always()
+        run: |
+          kill -INT $(cat /tmp/rec.pid) 2>/dev/null || true
+          sleep 3
+          kill -9 $(cat /tmp/rec.pid) 2>/dev/null || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/raw.mp4 || true
+          mkdir -p artifacts/debug
+          ffmpeg -y -i /tmp/raw.mp4 -vf "fps=1/5,scale=320:256,tile=6x20:margin=4:padding=4" -frames:v 1 artifacts/debug/contact-sheet.png || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add artifacts/debug/contact-sheet.png
+          git diff --cached --quiet || git commit -m 'Contact sheet [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME" || true
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && always()
+        with:
+          name: gameplay-raw
+          path: /tmp/raw.mp4
+          retention-days: 3
+          if-no-files-found: warn
       - name: Keep the client log
         if: always()
         uses: actions/upload-artifact@v4
@@ -160,6 +191,21 @@ jobs:
         with:
           name: LavaVisual-1.0.2-mc26.2
           path: ${{ steps.jar.outputs.path }}
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && hashFiles('tools/narration-trailer.mp3') != ''
+        with:
+          name: gameplay-raw
+          path: /tmp/rawdl
+      - name: Cut the gameplay trailer (manual runs only)
+        if: github.event_name == 'workflow_dispatch' && hashFiles('tools/narration-trailer.mp3') != ''
+        run: |
+          START=0
+          ffmpeg -y -ss $START -i /tmp/rawdl/raw.mp4 -i tools/narration-trailer.mp3 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart -shortest artifacts/lavavisual-1.0.2-trailer.mp4
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add artifacts/lavavisual-1.0.2-trailer.mp4
+          git commit -m 'Gameplay trailer with voiceover [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Publish tested JAR
         if: github.event_name == 'push'
         run: |

@@ -115,6 +115,8 @@ public final class UiDraw {
     public static void glass(GuiGraphicsExtractor g, int x, int y, int w, int h, int radius, int top, int bottom, int rim, double opacity) {
         if (w <= 2 || h <= 2 || opacity <= 0.003) return;
         int r = Math.max(0, Math.min(radius, Math.min(w, h) / 2));
+        int rimA = (rim >>> 24) & 255;
+        if (rimA > 0 && opacity < 1) rim = (rim & 0xFFFFFF) | ((int) Math.round(rimA * Math.pow(Math.clamp(opacity, 0, 1), 0.35)) << 24);
         round(g, x, y, w, h, r, rim);
         roundV(g, x + 1, y + 1, w - 2, h - 2, Math.max(0, r - 1), alpha(top, opacity), alpha(bottom, opacity));
         int glossH = Math.max(2, h / 2);

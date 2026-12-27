@@ -38,7 +38,8 @@ if not options.exists():
     options.write_text('guiScale:2\n')
 shots = set()
 with log.open('w') as output:
-    process = subprocess.Popen(['xvfb-run', '-a', './gradlew', 'runClient', '--no-daemon'],
+    command = ['./gradlew', 'runClient', '--no-daemon'] if os.environ.get('LV_NO_XVFB') == '1' else ['xvfb-run', '-a', './gradlew', 'runClient', '--no-daemon']
+    process = subprocess.Popen(command,
                                cwd=project, stdout=output, stderr=subprocess.STDOUT,
                                start_new_session=True,
                                env={**os.environ, 'ALSOFT_DRIVERS': 'null',  # OpenAL without a sound card: real playback, no output
