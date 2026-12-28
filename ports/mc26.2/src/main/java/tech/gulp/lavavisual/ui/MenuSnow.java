@@ -100,9 +100,9 @@ public final class MenuSnow {
     private void relax() {
         for (int i = 1; i < h.length - 1; i++) {
             double d = h[i] - h[i - 1];
-            if (d > 2.4) { double m = (d - 2.4) * 0.3; h[i] -= m; h[i - 1] += m; }
+            if (d > 1.5) { double m = (d - 1.5) * 0.3; h[i] -= m; h[i - 1] += m; }
             d = h[i] - h[i + 1];
-            if (d > 2.4) { double m = (d - 2.4) * 0.3; h[i] -= m; h[i + 1] += m; }
+            if (d > 1.5) { double m = (d - 1.5) * 0.3; h[i] -= m; h[i + 1] += m; }
         }
     }
 
@@ -488,7 +488,7 @@ public final class MenuSnow {
 
         // The drift itself: a bright soft strip along the roof edge.
         for (int i = 0; i < h.length; i++) {
-            double hh = driftAt((i + 0.5) * COL);
+            double hh = (driftAt((i - 0.5) * COL) + 2 * driftAt((i + 0.5) * COL) + driftAt((i + 1.5) * COL)) * 0.25;
             if (hh < 0.4) continue;
             int x0 = left + (int) (i * COL), x1 = left + (int) ((i + 1) * COL) + 1;
             int ySurf = top - (int) Math.round(hh);
