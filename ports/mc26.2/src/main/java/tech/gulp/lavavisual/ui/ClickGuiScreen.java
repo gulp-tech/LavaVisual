@@ -34,7 +34,7 @@ public final class ClickGuiScreen extends Screen {
     public static final int PAGE_HUD = 0, PAGE_EFFECTS = 1, PAGE_HANDS = 2, PAGE_SOUNDS = 3, PAGE_MUSIC = 4, PAGE_MAP = 5, PAGE_BINDS = 6, PAGE_COLORS = 7, PAGE_WORLD = 8, PAGE_INTERFACE = 9, PAGE_OPTIMIZATION = 10, PAGE_COSMETICS = 11;
     private static final String[] TABS = {"HUD", "Эффекты", "Руки", "Звуки", "Музыка", "Карта", "Бинды", "Цвета", "Мир / FPS", "Интерфейс", "Оптимизация", "Косметика"};
     /** Sidebar order: the cosmetics tab sits next to the effects; page numbers stay stable for saved configs. */
-    private static final int[] ORDER = {PAGE_HUD, PAGE_EFFECTS, PAGE_COSMETICS, PAGE_HANDS, PAGE_SOUNDS, PAGE_MUSIC, PAGE_MAP, PAGE_BINDS, PAGE_COLORS, PAGE_WORLD, PAGE_INTERFACE};
+    private static final int[] ORDER = {PAGE_HUD, PAGE_EFFECTS, PAGE_COSMETICS, PAGE_HANDS, PAGE_SOUNDS, PAGE_MUSIC, PAGE_MAP, PAGE_BINDS, PAGE_COLORS, PAGE_WORLD, PAGE_INTERFACE, PAGE_OPTIMIZATION};
     /** Sidebar groups for newcomers: the first slot of each group (in ORDER) and its title. */
     private static final int[] GROUP_START = {0, 3, 8};
     private static final String[] GROUP_TITLES = {"Главное", "Управление", "Настройки"};
