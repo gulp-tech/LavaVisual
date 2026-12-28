@@ -95,7 +95,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path out-setup | Out-Null
-          & jpackage --type exe --win-per-user-installer --win-shortcut `
+          & jpackage --type exe --win-shortcut --win-dir-chooser `
             --win-menu --win-menu-group "LavaVisual" --input dist --dest out-setup `
             --name LavaVisual-Launcher --main-jar LavaVisual-Launcher.jar `
             --main-class tech.gulp.lavavisual.launcher.Launcher `
