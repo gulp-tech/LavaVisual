@@ -1,0 +1,340 @@
+> Configure project :
+> Task :compileJava
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: illegal start of type
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: > expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:34: error: illegal start of type
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: illegal start of type
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: invalid method declaration; return type required
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: ',', ')', or '[' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: illegal start of type
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: > expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:95: error: illegal start of type
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: illegal start of type
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: invalid method declaration; return type required
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: ',', ')', or '[' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: > or ',' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:531: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ')' or ',' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: > or ',' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ')' or ',' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1636: error: > or ',' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1639: error: '.class' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1639: error: ';' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ')' or ',' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: > or ',' expected
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1691: error: illegal start of expression
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ')' or ',' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+/home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+>>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+> Task :compileJava FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+> Compilation failed; see the compiler output below.
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: not a statement
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: > or ',' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ')' or ',' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: > or ',' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ')' or ',' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1636: error: > or ',' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ')' or ',' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: > or ',' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ')' or ',' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1639: error: '.class' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:529: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:530: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:531: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1110: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1111: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1635: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1638: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1691: error: illegal start of expression
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: ',', ')', or '[' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: ',', ')', or '[' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: illegal start of type
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:34: error: illegal start of type
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: illegal start of type
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: illegal start of type
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:95: error: illegal start of type
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: illegal start of type
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: invalid method declaration; return type required
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: invalid method declaration; return type required
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: > expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: > expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1639: error: ';' expected
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected
+  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+::error title=Build diagnostics::     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: illegal start of expression%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A        ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression%0A  <<<<<<< HEAD%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression%0A  <<<<<<< HEAD%0A    ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1689: error: illegal start of expression%0A  <<<<<<< HEAD%0A      ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression%0A  =======
+::error title=Build diagnostics::    ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression%0A  =======%0A      ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1690: error: illegal start of expression%0A  =======%0A        ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1691: error: illegal start of expression%0A          if (roofSnow.active()) { roofSnow.drag(event.x() / renderScale - left, top - event.y() / renderScale); return true; }%0A          ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: illegal start of expression%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A        ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: ',', ')', or '[' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                          ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: ',', ')', or '[' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                          ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: illegal start of type%0A  <<<<<<< HEAD%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:34: error: illegal start of type%0A  =======
+::error title=Build diagnostics::  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: illegal start of type%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: illegal start of type%0A  <<<<<<< HEAD%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:95: error: illegal start of type%0A  =======%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: illegal start of type%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A  ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:37: error: invalid method declaration; return type required%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:99: error: invalid method declaration; return type required%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/config/HudConfig.java:33: error: > expected%0A  <<<<<<< HEAD%0A              ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:94: error: > expected%0A  <<<<<<< HEAD%0A              ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::                                ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                               ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:538: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                                           ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                               ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1119: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::                                                                           ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1639: error: ';' expected%0A          double ux = event.x() / renderScale, uy = event.y() / renderScale;%0A                                             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::                                                     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                               ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1642: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                                           ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)
+::error title=Build diagnostics::                                             ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                     ^%0A  /home/runner/work/LavaVisual/LavaVisual/ports/mc26.2/src/main/java/tech/gulp/lavavisual/ui/ClickGuiScreen.java:1692: error: ';' expected%0A  >>>>>>> 57fb52d (Снег на крыше меню: сугроб, снежки, снеговик, смахивание)%0A                                                               ^%0A  100 errors%0A%0A* Try:%0A> Check your code and dependencies to fix the compilation error(s)%0A> Run with --scan to get full insights from a Build Scan (powered by Develocity).%0A%0ABUILD FAILED in 11s%0A1 actionable task: 1 executed
