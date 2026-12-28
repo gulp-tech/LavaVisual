@@ -41,7 +41,7 @@ public final class HudConfig {
     public static final String[] PRESET_NAMES = {"Мороз", "Чистый лёд", "Тёмное стекло", "Минимализм"};
     public void applyPreset(int i) {
         switch (Math.clamp(i, 0, PRESET_NAMES.length - 1)) {
-            case 0 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.55; menuDim = 0.12; menuScale = 0.8; shadows = true; animations = true; }
+            case 0 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.45; menuDim = 0.12; menuScale = 0.8; shadows = true; animations = true; }
             case 1 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.15; menuDim = 0.04; menuScale = 0.8; shadows = false; animations = true; }
             case 2 -> { rgb = 0x8CCBF5; rgb2 = 0x3E6FB0; menuOpacity = 0.94; menuDim = 0.30; menuScale = 0.85; shadows = true; animations = true; }
             default -> { rgb = 0x9AA3B2; rgb2 = 0x6B7280; menuOpacity = 0.70; menuDim = 0.08; menuScale = 0.7; shadows = false; animations = false; }
@@ -96,8 +96,12 @@ public final class HudConfig {
     public boolean noCooldownDip = true;
     public boolean killSoundEnabled;
     public double killVolume = 0.65;
-    public double menuScale = 0.8, menuOpacity = 0.55, menuDim = 0.12;
+    public double menuScale = 0.8, menuOpacity = 0.45, menuDim = 0.12;
     public boolean markerEnabled, skyEnabled, fpsBoost;
+    /** Adaptive quality of our own effects: simplify particles when the frame rate dips. */
+    public boolean perfAdaptive = true;
+    /** Manual multiplier on top of the adaptive quality (0.35..1). */
+    public double fxQuality = 1;
     /** Camera: zoom and FreeLook while their keys are held (CameraControl). */
     public boolean zoomEnabled = true, zoomSmooth = true, zoomSlowMouse = true, freeLookEnabled = true;
     public double zoomLevel = 4;
@@ -352,7 +356,7 @@ public final class HudConfig {
         projStyle = Math.clamp(projStyle, 0, 4);
         projLength = bounded(projLength, 0.3, 3, 1); projWidth = bounded(projWidth, 0.3, 2.5, 1); projBright = bounded(projBright, 0.3, 1.6, 1);
         timeTicks = bounded(timeTicks, 0, 23999, 18000);
-        fpsBoostLevel = Math.clamp(fpsBoostLevel, 1, 4); savedClouds = Math.clamp(savedClouds, -1, 2); savedBlur = Math.clamp(savedBlur, -1, 10);
+        fpsBoostLevel = Math.clamp(fpsBoostLevel, 1, 4); fxQuality = Math.clamp(fxQuality, 0.35, 1); savedClouds = Math.clamp(savedClouds, -1, 2); savedBlur = Math.clamp(savedBlur, -1, 10);
         wingsSize = bounded(wingsSize, 0.5, 1.6, 1); wingsOpacity = bounded(wingsOpacity, 0.15, 1, 0.95); wingsFlap = bounded(wingsFlap, 0, 2, 1);
         wingsStyle = Math.floorMod(wingsStyle, 3);
         hudFont = Math.floorMod(hudFont, 3);

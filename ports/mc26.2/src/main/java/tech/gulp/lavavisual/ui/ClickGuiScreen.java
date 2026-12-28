@@ -31,8 +31,8 @@ public final class ClickGuiScreen extends Screen {
     private record Slider(int x, int y, int width, double min, double max, DoubleConsumer setter) {
         void set(double mouse) { setter.accept(min + Math.clamp((mouse - x) / width, 0, 1) * (max - min)); }
     }
-    public static final int PAGE_HUD = 0, PAGE_EFFECTS = 1, PAGE_HANDS = 2, PAGE_SOUNDS = 3, PAGE_MUSIC = 4, PAGE_MAP = 5, PAGE_BINDS = 6, PAGE_COLORS = 7, PAGE_WORLD = 8, PAGE_INTERFACE = 9, PAGE_COSMETICS = 10;
-    private static final String[] TABS = {"HUD", "Эффекты", "Руки", "Звуки", "Музыка", "Карта", "Бинды", "Цвета", "Мир / FPS", "Интерфейс", "Косметика"};
+    public static final int PAGE_HUD = 0, PAGE_EFFECTS = 1, PAGE_HANDS = 2, PAGE_SOUNDS = 3, PAGE_MUSIC = 4, PAGE_MAP = 5, PAGE_BINDS = 6, PAGE_COLORS = 7, PAGE_WORLD = 8, PAGE_INTERFACE = 9, PAGE_OPTIMIZATION = 10, PAGE_COSMETICS = 11;
+    private static final String[] TABS = {"HUD", "Эффекты", "Руки", "Звуки", "Музыка", "Карта", "Бинды", "Цвета", "Мир / FPS", "Интерфейс", "Оптимизация", "Косметика"};
     /** Sidebar order: the cosmetics tab sits next to the effects; page numbers stay stable for saved configs. */
     private static final int[] ORDER = {PAGE_HUD, PAGE_EFFECTS, PAGE_COSMETICS, PAGE_HANDS, PAGE_SOUNDS, PAGE_MUSIC, PAGE_MAP, PAGE_BINDS, PAGE_COLORS, PAGE_WORLD, PAGE_INTERFACE};
     /** Sidebar groups for newcomers: the first slot of each group (in ORDER) and its title. */
@@ -53,7 +53,7 @@ public final class ClickGuiScreen extends Screen {
             "Размер и прозрачность меню, анимации, конфиги.",
             "Шляпы, крылья и аксессуары: видны вам и другим игрокам с модом."};
     private static final String[] STYLES = {"узор", "сплошной", "градиент"};
-    private static final String[] TAB_ICONS = {Icons.LAYOUT_DASHBOARD, Icons.SPARKLES, Icons.HAND, Icons.VOLUME_2, Icons.MUSIC, Icons.MAP, Icons.KEYBOARD, Icons.PALETTE, Icons.EARTH, Icons.SETTINGS, Icons.CROWN};
+    private static final String[] TAB_ICONS = {Icons.LAYOUT_DASHBOARD, Icons.SPARKLES, Icons.HAND, Icons.VOLUME_2, Icons.MUSIC, Icons.MAP, Icons.KEYBOARD, Icons.PALETTE, Icons.EARTH, Icons.SETTINGS, Icons.GAUGE, Icons.CROWN};
     private static final int[] PRESETS = {0xFF5A36, 0xFF8A3C, 0xFFC233, 0xE8FF5A, 0x85F56A, 0x2CE08A, 0x36C8FF, 0x4C6BFF, 0xB45CFF, 0xFF5C9A, 0xFFFFFF, 0x9AA3B2};
     /** Settings pages opened from the Effects page (key -> heading). */
     private static final Map<String, String> SUBPAGES = Map.of("cape", "Плащ", "outfit", "Аксессуары", "projectile", "Следы снарядов", "items", "Физика предметов");
@@ -214,13 +214,15 @@ public final class ClickGuiScreen extends Screen {
     private void action(GuiGraphicsExtractor g, String icon, String title, int x, int y, int width, Runnable callback) {
         if (collecting) { index(title, null, y); return; }
         mark(g, title, x, y, width, 24);
-        boolean over = hover(x, y, width, 24);
-        UiDraw.glass(g, x, y, width, 24, 6, over ? 0x353945 : 0x282B33, over ? 0x2B2F38 : 0x212329,
-                UiDraw.alpha(0xFFFFFF, over ? 0.16 : 0.07), LavaVisualClient.config().menuOpacity);
-        if (over) UiDraw.roundH(g, x + 7, y + 23, width - 14, 1, 0, UiDraw.alpha(accent(), 0.9), UiDraw.alpha(accent2(), 0.9));
+        double over = motion(hoverMotions, "act:" + title + x + "," + y, hover(x, y, width, 24) ? 1 : 0);
+        int yy = y - (int) Math.round(over * 1.5);
+        if (over > 0.02) UiDraw.shadow(g, x, yy + 2, width, 24, 6, 2 + (int) (3 * over), 2 + (int) (2 * over), 0.3 * over);
+        UiDraw.glass(g, x, yy, width, 24, 6, blend(0x282B33, 0x353945, over), blend(0x212329, 0x2B2F38, over),
+                UiDraw.alpha(0xFFFFFF, 0.07 + 0.11 * over), LavaVisualClient.config().menuOpacity);
+        if (over > 0.03) UiDraw.roundH(g, x + 7, yy + 23, width - 14, 1, 0, UiDraw.alpha(accent(), 0.5 * over), UiDraw.alpha(accent2(), 0.5 * over));
         int tx = x + 9;
-        if (icon != null) { UiFont.icon(g, font, icon, x + 8, y + 7, over ? accent() : 0xFFAEB6C4); tx = x + 23; }
-        text(g, title, tx, y + 8, 0xFFE8EAF0, width - (tx - x) - 8); hit(x, y, width, 24, callback);
+        if (icon != null) { UiFont.icon(g, font, icon, x + 8, yy + 7, 0xFF000000 | UiDraw.mix(0xAEB6C4, 0xFFFFFF, over)); tx = x + 23; }
+        text(g, title, tx, yy + 8, 0xFFE8EAF0, width - (tx - x) - 8); hit(x, y, width, 24, callback);
     }
     private void button(GuiGraphicsExtractor g, String title, Runnable callback) { button(g, null, title, callback); }
     private static final String[] HITBOX_TARGETS = {"Все", "Игроки", "Мобы"};
@@ -245,9 +247,8 @@ public final class ClickGuiScreen extends Screen {
             boolean on = i == current, over = hover(x, y, w, 24);
             mark(g, options[i], x, y, w, 24);
             if (on) {
-                UiDraw.roundH(g, x - 1, y - 1, w + 2, 26, 7, UiDraw.alpha(ac, 0.25), UiDraw.alpha(ac2, 0.25));
+                UiDraw.roundH(g, x - 1, y - 1, w + 2, 26, 7, UiDraw.alpha(ac, 0.14), UiDraw.alpha(ac2, 0.14));
                 UiDraw.roundH(g, x, y, w, 24, 6, ac, ac2);
-                g.fillGradient(x + 3, y + 1, x + w - 3, y + 10, 0x30FFFFFF, 0x00FFFFFF);
             } else {
                 UiDraw.glass(g, x, y, w, 24, 6, over ? 0x353945 : 0x282B33, over ? 0x2B2F38 : 0x212329,
                         UiDraw.alpha(0xFFFFFF, over ? 0.18 : 0.08), LavaVisualClient.config().menuOpacity);
@@ -266,10 +267,9 @@ public final class ClickGuiScreen extends Screen {
         if (collecting) { indexContext = null; index(title, null, cursor); indexSection = indexContext = title; cursor += 28; return; }
         mark(g, title, bodyX, cursor, bodyW, 22);
         int ac = accent(), ac2 = accent2();
-        UiDraw.roundV(g, bodyX + 1, cursor + 5, 3, 10, 1, ac, ac2);
-        UiDraw.circle(g, bodyX - 4, cursor + 10.0, 1.6, UiDraw.alpha(UiDraw.mix(ac, ac2, 0.5), 0.8));
-        UiFont.gradient(g, font, title, bodyX + 10, cursor + 6, UiDraw.mix(ac, 0xFFFFFF, 0.12), UiDraw.mix(ac2, 0xFFFFFF, 0.12), 1, UiFont.Face.BOLD);
-        UiDraw.roundH(g, bodyX, cursor + 21, bodyW, 1, 0, UiDraw.alpha(ac, 0.5), UiDraw.alpha(ac2, 0.02));
+        UiDraw.roundV(g, bodyX + 1, cursor + 5, 3, 10, 1, UiDraw.alpha(ac, 0.85), UiDraw.alpha(ac2, 0.85));
+        text(g, title, bodyX + 10, cursor + 6, 0xFFD6DCE6, bodyW - 10, UiFont.Face.BOLD);
+        UiDraw.roundH(g, bodyX, cursor + 21, bodyW, 1, 0, UiDraw.alpha(0xFFFFFF, 0.10), UiDraw.alpha(0xFFFFFF, 0.015));
         cursor += 28;
     }
     /** Small label above a row of chips. */
@@ -312,30 +312,31 @@ public final class ClickGuiScreen extends Screen {
         double over = motion(hoverMotions, key, hover(bodyX, y, bodyW, 48) ? 1 : 0), op = LavaVisualClient.config().menuOpacity;
         int ac = accent(), ac2 = accent2();
         double lit = motion(litMotions, key, enabled ? 1 : 0);
+        int yy = y - (int) Math.round(over * 1.5);
+        if (over > 0.02) UiDraw.shadow(g, bodyX, yy + 3, bodyW, 48, 8, 3 + (int) (4 * over), 3 + (int) (3 * over), 0.32 * over);
         int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.55) : 0xFFFFFF;
-        UiDraw.glass(g, bodyX, y, bodyW, 48, 8, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
+        UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
                 UiDraw.alpha(rim, 0.06 + 0.10 * over + 0.20 * lit), op);
         if (lit > 0.01) {
-            UiDraw.roundH(g, bodyX + 1, y + 1, bodyW - 2, 46, 7, UiDraw.alpha(ac, 0.05 * lit), UiDraw.alpha(ac, 0.015 * lit));
-            UiDraw.roundV(g, bodyX + 1, y + 10, 2, 28, 1, UiDraw.alpha(ac, lit), UiDraw.alpha(ac2, lit));
+            UiDraw.roundH(g, bodyX + 1, yy + 1, bodyW - 2, 46, 7, UiDraw.alpha(ac, 0.05 * lit), UiDraw.alpha(ac, 0.015 * lit));
+            UiDraw.roundV(g, bodyX + 1, yy + 10, 2, 28, 1, UiDraw.alpha(ac, lit), UiDraw.alpha(ac2, lit));
         }
         String icon = CARD_ICONS.getOrDefault(key.startsWith("setting:") ? "setting" : key, Icons.SLIDERS_HORIZONTAL);
-        UiDraw.round(g, bodyX + 9, y + 11, 26, 26, 8, UiDraw.alpha(0xFFFFFF, (0.05 + 0.10 * lit) * op));
-        UiDraw.round(g, bodyX + 10, y + 12, 24, 24, 7, blend(0x2B2F38, ac & 0xFFFFFF, lit * 0.3));
-        UiFont.icon(g, font, icon, bodyX + 17, y + 19, 0xFF000000 | UiDraw.mix(0xAEB6C4, UiDraw.mix(ac, 0xFFFFFF, 0.55), lit));
-        text(g, title, bodyX + 44, y + 9, 0xFFE5E9F0, bodyW - 44 - (settings == null ? 51 : 73), UiFont.Face.BOLD);
-        text(g, description, bodyX + 44, y + 28, 0xFF9AA1AE, bodyW - 44 - 12);
+        UiDraw.round(g, bodyX + 9, yy + 11, 26, 26, 8, UiDraw.alpha(0xFFFFFF, (0.045 + 0.10 * lit) * op));
+        UiFont.icon(g, font, icon, bodyX + 17, yy + 19, 0xFF000000 | UiDraw.mix(0x9AA3B2, 0xFFFFFF, Math.max(lit, over * 0.6)));
+        text(g, title, bodyX + 44, yy + 9, 0xFFE5E9F0, bodyW - 44 - (settings == null ? 51 : 73), UiFont.Face.BOLD);
+        text(g, description, bodyX + 44, yy + 28, 0xFF9AA1AE, bodyW - 44 - 12);
         double on = toggleMotion(key, enabled), onC = Math.clamp(on, 0, 1);
         int tx = bodyX + bodyW - (settings == null ? 43 : 65);
-        if (onC > 0.02) UiDraw.round(g, tx - 2, y + 7, 34, 18, 9, UiDraw.alpha(ac, 0.18 * onC));
-        UiDraw.round(g, tx, y + 9, 30, 14, 7, blend(0x393E47, ac, onC));
-        if (onC > 0.4) UiDraw.round(g, knobOrbit(tx, on), y + 11, 10, 10, 5, UiDraw.alpha(UiDraw.mix(ac, ac2, onC), 0.35 * onC));
+        if (onC > 0.02) UiDraw.round(g, tx - 2, yy + 7, 34, 18, 9, UiDraw.alpha(ac, 0.18 * onC));
+        UiDraw.round(g, tx, yy + 9, 30, 14, 7, blend(0x393E47, ac, onC));
+        if (onC > 0.4) UiDraw.round(g, knobOrbit(tx, on), yy + 11, 10, 10, 5, UiDraw.alpha(UiDraw.mix(ac, ac2, onC), 0.35 * onC));
         int knob = knobOrbit(tx, on);
-        UiDraw.round(g, knob, y + 12, 10, 10, 5, 0x50000000);
-        UiDraw.round(g, knob, y + 11, 10, 10, 5, 0xFFF7F8FB);
+        UiDraw.round(g, knob, yy + 12, 10, 10, 5, 0x50000000);
+        UiDraw.round(g, knob, yy + 11, 10, 10, 5, 0xFFF7F8FB);
         hit(bodyX, y, bodyW - (settings == null ? 0 : 26), 48, callback);
         if (settings != null) {
-            UiFont.icon(g, font, Icons.CHEVRON_RIGHT, bodyX + bodyW - 20, y + 11, hover(bodyX + bodyW - 26, y, 26, 48) ? accent() : 0xFFB3BAC7);
+            UiFont.icon(g, font, Icons.CHEVRON_RIGHT, bodyX + bodyW - 20, yy + 11, hover(bodyX + bodyW - 26, y, 26, 48) ? 0xFFFFFFFF : 0xFFB3BAC7);
             hit(bodyX + bodyW - 26, y, 26, 48, settings);
         }
         cursor += 56;
@@ -408,10 +409,10 @@ public final class ClickGuiScreen extends Screen {
         if (c.shadows) {
             double fade = Math.pow(c.menuOpacity, 0.5);
             UiDraw.shadow(g, left, top, panelW, panelH, 10, 7, 3, 0.5 * enter * fade);
-            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.2 * enter * fade);
+            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.12 * enter * fade);
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
-        UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.06), UiDraw.mix(menuBg, 0x000000, 0.22),
+        UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.04), UiDraw.mix(menuBg, 0x000000, 0.28),
                 UiDraw.alpha(0xEAF6FF, 0.32), c.menuOpacity);
         UiDraw.glass(g, left + 4, top + 4, side - 6, panelH - 8, 8, UiDraw.mix(menuBg, 0x000000, 0.38), UiDraw.mix(menuBg, 0x000000, 0.52),
                 UiDraw.alpha(0xFFFFFF, 0.06), c.menuOpacity * 0.85);
@@ -490,7 +491,7 @@ public final class ClickGuiScreen extends Screen {
             intro(g, ABOUT[page]);
             switch (page) {
                 case PAGE_HUD -> hud(g); case PAGE_EFFECTS -> effects(g); case PAGE_HANDS -> hands(g); case PAGE_SOUNDS -> audio(g); case PAGE_MUSIC -> music(g);
-                case PAGE_MAP -> map(g); case PAGE_BINDS -> binds(g); case PAGE_COLORS -> colors(g); case PAGE_WORLD -> world(g); case PAGE_COSMETICS -> cosmetics(g);
+                case PAGE_MAP -> map(g); case PAGE_BINDS -> binds(g); case PAGE_COLORS -> colors(g); case PAGE_WORLD -> world(g); case PAGE_OPTIMIZATION -> optimization(g); case PAGE_COSMETICS -> cosmetics(g);
                 default -> appearance(g);
             }
         }
@@ -592,7 +593,7 @@ public final class ClickGuiScreen extends Screen {
             if (sub != null) settings(g);
             else switch (target) {
                 case PAGE_HUD -> hud(g); case PAGE_EFFECTS -> effects(g); case PAGE_HANDS -> hands(g); case PAGE_SOUNDS -> audio(g); case PAGE_MUSIC -> music(g);
-                case PAGE_MAP -> map(g); case PAGE_BINDS -> binds(g); case PAGE_COLORS -> colors(g); case PAGE_WORLD -> world(g); case PAGE_COSMETICS -> cosmetics(g);
+                case PAGE_MAP -> map(g); case PAGE_BINDS -> binds(g); case PAGE_COLORS -> colors(g); case PAGE_WORLD -> world(g); case PAGE_OPTIMIZATION -> optimization(g); case PAGE_COSMETICS -> cosmetics(g);
                 default -> appearance(g);
             }
         } catch (RuntimeException error) {
@@ -1171,15 +1172,26 @@ public final class ClickGuiScreen extends Screen {
         toggle(g, "freelook", "FreeLook", "Удерживайте " + tech.gulp.lavavisual.input.Binds.keyName(tech.gulp.lavavisual.input.Binds.Action.FREELOOK) + " · камера вокруг вас, взгляд и прицел не двигаются", c.freeLookEnabled,
                 () -> { c.freeLookEnabled = !c.freeLookEnabled; changed(); }, null);
         note(g, "Клавиши меняются во вкладке «Бинды».");
-        section(g, "Производительность");
-        toggle(g, "boost", "FPS Boost", "Больше кадров в секунду без заметной разницы в игре", c.fpsBoost, () -> { c.fpsBoost = !c.fpsBoost; tech.gulp.lavavisual.effects.PerformanceMode.update(minecraft); changed(); }, null);
+    }
+    private void optimization(GuiGraphicsExtractor g) {
+        var c = LavaVisualClient.config();
+        section(g, "FPS Boost");
+        toggle(g, "boost", "FPS Boost", "Режет дальность, частицы и тени ради кадров. Выключение возвращает прежние настройки игры", c.fpsBoost, () -> { c.fpsBoost = !c.fpsBoost; tech.gulp.lavavisual.effects.PerformanceMode.update(minecraft); changed(); }, null);
         chips(g, tech.gulp.lavavisual.effects.PerformanceMode.LEVELS, c.fpsBoostLevel - 1, i -> {
             c.fpsBoostLevel = i + 1;
             c.fpsBoost = true;
             tech.gulp.lavavisual.effects.PerformanceMode.update(minecraft);
             changed();
         });
-        note(g, "Уровень выше — больше FPS. Выключение возвращает прежние настройки.");
+        note(g, new String[]{
+                "Лёгкий: частицы попроще, мягкий лимит симуляции.",
+                "Средний: облака быстрые, симуляция до 10, размытие меню ниже.",
+                "Сильный: облака и размытие выключены, дальность до 16 чанков, частиц минимум.",
+                "Макс: дальность до 10 и сущностей меньше — для слабых машин."}[tech.gulp.lavavisual.effects.PerformanceMode.level() - 1]);
+        section(g, "Эффекты визуала");
+        toggle(g, "perf_adaptive", "Адаптивное качество", "Эффекты сами упрощаются при просадках FPS", c.perfAdaptive, () -> { c.perfAdaptive = !c.perfAdaptive; changed(); }, null);
+        slider(g, "Качество эффектов", c.fxQuality, 0.35, 1, v -> c.fxQuality = v, false);
+        note(g, "Ниже — меньше частиц и свечений от визуала, картинка игры не трогается.");
     }
     private void settings(GuiGraphicsExtractor g) {
         var c = LavaVisualClient.config(); boolean cross = selected.equals("crosshair");

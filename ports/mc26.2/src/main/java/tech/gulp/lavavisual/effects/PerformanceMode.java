@@ -12,9 +12,14 @@ public final class PerformanceMode {
     public static int level() { return Math.clamp(LavaVisualClient.config().fpsBoostLevel, 1, 4); }
     /** Invisible adaptive quality for LavaVisual's own effects; never touches game settings. */
     public static double quality() {
-        int fps = LavaVisualClient.STATE.fps;
-        double q = fps <= 0 ? 1 : fps >= 50 ? 1 : fps >= 40 ? 0.75 : fps >= 30 ? 0.5 : 0.35;
-        if (tech.gulp.lavavisual.Platform.android()) q = Math.min(q, 0.7); // phones: fewer particles, same look
+        var c = LavaVisualClient.config();
+        double q = 1;
+        if (c.perfAdaptive) {
+            int fps = LavaVisualClient.STATE.fps;
+            q = fps <= 0 ? 1 : fps >= 50 ? 1 : fps >= 40 ? 0.75 : fps >= 30 ? 0.5 : 0.35;
+            if (tech.gulp.lavavisual.Platform.android()) q = Math.min(q, 0.7); // phones: fewer particles, same look
+        }
+        q *= Math.clamp(c.fxQuality, 0.35, 1);
         return active() ? Math.min(q, new double[] {0.85, 0.7, 0.55, 0.4}[level() - 1]) : q;
     }
     public static void update(Minecraft client) {
