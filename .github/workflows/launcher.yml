@@ -64,24 +64,48 @@ jobs:
         with:
           name: LavaVisual-Launcher-jar
           path: dist
-      - name: Build the Windows app image
+      - name: Make the launcher icon from the mod icon
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          python launcher/tools/png2ico.py ports/mc26.2/src/main/resources/assets/lavavisual/icon.png build/launcher.ico
+          Get-Item build/launcher.ico | Format-Table Name, Length
+      - name: Build the portable Windows app image (folder with exe inside)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path out | Out-Null
           & jpackage --type app-image --input dist --dest out `
             --name LavaVisual-Launcher --main-jar LavaVisual-Launcher.jar `
             --main-class tech.gulp.lavavisual.launcher.Launcher `
-            --vendor "LavaVisual" --java-options "-Xmx512m"
-          Compress-Archive -Path out/LavaVisual-Launcher/* -DestinationPath LavaVisual-Launcher-win.zip -Force
-          Get-Item LavaVisual-Launcher-win.zip, dist/LavaVisual-Launcher.jar | Format-Table Name, Length
+            --icon build/launcher.ico --vendor "LavaVisual" --java-options "-Xmx512m"
+          Compress-Archive -Path out/LavaVisual-Launcher -DestinationPath LavaVisual-Launcher-win.zip -Force
+          Get-Item LavaVisual-Launcher-win.zip | Format-Table Name, Length
+      - name: Build the Windows installer exe (needs WiX)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out-setup | Out-Null
+          & jpackage --type exe --win-per-user-installer --win-shortcut `
+            --win-menu --win-menu-group "LavaVisual" --input dist --dest out-setup `
+            --name LavaVisual-Launcher --main-jar LavaVisual-Launcher.jar `
+            --main-class tech.gulp.lavavisual.launcher.Launcher `
+            --icon build/launcher.ico --vendor "LavaVisual" --app-version "1.0.2" `
+            --java-options "-Xmx512m"
+          Get-ChildItem out-setup | Format-Table Name, Length
+          Move-Item out-setup/LavaVisual-Launcher-1.0.2.exe LavaVisual-Launcher-setup.exe -Force
       - name: Publish to the rolling launcher release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view launcher >/dev/null 2>&1 || gh release create launcher \
-            --title "LavaVisual Launcher" \
-            --notes "Готовый лаунчер LavaVisual: скачивает Minecraft 26.2, Fabric Loader 0.19.3, Fabric API и мод, запускает игру от вашего ника. Нужен интернет при первом запуске (~400 МБ). Windows: LavaVisual-Launcher-win.zip — распаковать и запустить LavaVisual-Launcher.exe. Без Windows: LavaVisual-Launcher.jar (нужна Java 25)."
+          NOTES="Готовый лаунчер LavaVisual: скачивает Minecraft 26.2, Fabric Loader 0.19.3, Fabric API и мод, запускает игру от вашего ника. Нужен интернет при первом запуске (~400 МБ). Windows: LavaVisual-Launcher-setup.exe — установщик (ставит в Программы, ярлык на рабочем столе). Или LavaVisual-Launcher-win.zip — портативная папка, запускать LavaVisual-Launcher.exe внутри папки (exe нельзя отрывать от папок app и runtime). Без Windows: LavaVisual-Launcher.jar (нужна Java 25)."
+          gh release view launcher >/dev/null 2>&1 || gh release create launcher --title "LavaVisual Launcher" --notes "$NOTES"
+          gh release edit launcher --notes "$NOTES" || true
           gh release upload launcher LavaVisual-Launcher-win.zip dist/LavaVisual-Launcher.jar --clobber
+          if [ -f LavaVisual-Launcher-setup.exe ]; then
+            gh release upload launcher LavaVisual-Launcher-setup.exe --clobber
+          else
+            echo "::warning::installer exe was not built (WiX missing?), portable zip and jar published"
+          fi
           echo "published:"
-          gh release view launcher --json url --jq .url
+          gh release view launcher --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size)")'
