@@ -415,7 +415,7 @@ public final class ClickGuiScreen extends Screen {
         if (c.shadows) {
             double fade = Math.pow(c.menuOpacity, 0.5);
             UiDraw.shadow(g, left, top, panelW, panelH, 10, 7, 3, 0.5 * enter * fade);
-            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.12 * enter * fade);
+            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.06 * enter * fade);
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
         UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.04), UiDraw.mix(menuBg, 0x000000, 0.28),
@@ -438,7 +438,7 @@ public final class ClickGuiScreen extends Screen {
         if (c.animations) indicator = indicatorSpring.update(frameDt, tabOffset(slot(page)), 150, 1.0);
         else { indicator = tabOffset(slot(page)); indicatorSpring.set(indicator); }
         int indicatorY = top + 72 + (int) indicator;
-        UiDraw.glow(g, left + 8, indicatorY, side - 16, tabH, 6, 3, ac, ac2, 0.20);
+        UiDraw.glow(g, left + 8, indicatorY, side - 16, tabH, 6, 3, ac, ac2, 0.10);
         UiDraw.roundH(g, left + 8, indicatorY, side - 16, tabH, 6, UiDraw.alpha(ac, 0.30), UiDraw.alpha(ac2, 0.07));
         UiDraw.round(g, left + 8, indicatorY, side - 16, 1, 0, UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.3), 0.30));
         UiDraw.roundV(g, left + 8, indicatorY + tabPad - 1, 2, 13, 1, ac, ac2);
@@ -535,7 +535,7 @@ public final class ClickGuiScreen extends Screen {
             pmx = mx; pmy = my;
             roofSnow.update(frameDt, panelW);
             if (!roofSnow.active()) roofSnow.hover(mx - left, top - my, sp, frameDt);
-            roofSnow.draw(g, left, top, enter * Math.pow(c.menuOpacity, 0.35));
+            roofSnow.draw(g, left, top, enter);   // snow stays white however transparent the glass is
         }
         g.pose().popMatrix();
     }

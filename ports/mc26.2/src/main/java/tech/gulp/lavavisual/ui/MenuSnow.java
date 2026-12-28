@@ -26,7 +26,7 @@ public final class MenuSnow {
     private boolean seeded;
 
     private static final class Flake { double x, above, vy, r, phase; }
-    private static final class Ball { double x, lift, r, angle, vx, va, velX, velY; boolean grabbed, flying; }
+    private static final class Ball { double x, lift, rest, r, angle, vx, va, velX, velY; boolean grabbed, flying; }
     private static final class Man { double x, base, s, born; }
     private static final class Part { double x, above, vx, va, life, max, size; }
     private final List<Flake> flakes = new ArrayList<>();
@@ -36,7 +36,7 @@ public final class MenuSnow {
 
     // Pointer modes: rolling a new ball, carrying one, or sweeping snow away.
     private boolean rolling, wiping;
-    private double rollX, rollAbove, rollR, rollVol, rollAngle, lastRollX, lastX;
+    private double rollX, rollTargetX, rollAbove, rollR, rollVol, rollAngle, lastRollX, lastX;
     private Ball held;
     private double grabT, grabX0, grabAbove0, prevX, prevAbove;
     private double wipeX;
@@ -112,29 +112,30 @@ public final class MenuSnow {
         for (Ball b : balls) {
             if (b.grabbed || b.flying || b == exclude) continue;
             if (Math.abs(b.x - x) < (b.r + r) * 0.62) {
-                double bt = b.lift + 2 * b.r;
+                double bt = Math.max(b.lift, b.rest) + 2 * b.r;
                 if (bt <= centerAbove + r + 1 && bt > top) top = bt;
             }
         }
         return top;
     }
 
-    /** Lets every resting ball fall onto whatever is under it now. */
+    /** Recomputes where resting balls belong. The lift itself eases there in update: no teleports. */
     private void settle() {
         List<Ball> order = new ArrayList<>(balls);
         for (int pass = 0; pass < 2; pass++) {
-            order.sort((p, q) -> Double.compare(p.lift, q.lift));
+            order.sort((p, q) -> Double.compare(p.rest, q.rest));
             for (Ball b : order) {
                 if (b.grabbed || b.flying) continue;
+                if (b.rest <= 0) b.rest = b.lift;
                 double lift = driftAt(b.x);
                 for (Ball o : balls) {
                     if (o == b || o.grabbed || o.flying) continue;
                     if (Math.abs(o.x - b.x) < (o.r + b.r) * 0.62) {
-                        double top = o.lift + 2 * o.r;
-                        if (top <= b.lift + 1.5 && top > lift) lift = top;
+                        double top = o.rest + 2 * o.r;
+                        if (top <= b.rest + 1.5 && top > lift) lift = top;
                     }
                 }
-                b.lift = lift;
+                b.rest = lift;
             }
         }
     }
@@ -171,7 +172,7 @@ public final class MenuSnow {
             double lift = m.base;
             for (double r : rs) {
                 Ball b = new Ball();
-                b.x = m.x; b.r = r; b.lift = lift;
+                b.x = m.x; b.r = r; b.lift = b.rest = lift;
                 balls.add(b);
                 lift += 2 * r - 1.2;
             }
@@ -280,6 +281,7 @@ public final class MenuSnow {
         if (above <= surf + 16 && above >= -4) {
             rolling = true;
             rollX = Math.clamp(x, 4, Math.max(4, width - 4));
+            rollTargetX = rollX;
             rollAbove = above;
             rollR = 3.5;
             rollVol = 0;
@@ -300,7 +302,7 @@ public final class MenuSnow {
                     break;
                 }
             }
-            rollX = nx;
+            rollTargetX = nx;   // the ball itself lags behind the cursor in update, like a real roll
             rollAbove = above;
         }
         if (held != null) {
@@ -320,7 +322,7 @@ public final class MenuSnow {
                 b.x = rollX;
                 b.r = rollR;
                 b.angle = rollAngle;
-                b.lift = supportTop(rollX, rollR, rollAbove, null);
+                b.lift = b.rest = supportTop(rollX, rollR, rollAbove, null);
                 balls.add(b);
                 settle();
                 trySnowman();
@@ -349,9 +351,11 @@ public final class MenuSnow {
                 b.va = b.velY;
                 settle();
             } else {
-                b.lift = supportTop(b.x, b.r, b.lift + b.r, b);
+                // Placed down: falls the last pixels under gravity instead of snapping to the surface.
+                b.flying = true;
+                b.vx = 0;
+                b.va = 0;
                 settle();
-                trySnowman();
             }
         }
         wiping = false;
@@ -430,7 +434,21 @@ public final class MenuSnow {
             prevX = held.x;
             prevAbove = held.lift + held.r;
         }
+        if (rolling) {
+            rollX += (rollTargetX - rollX) * (1 - Math.exp(-dt * 16));
+            if (Math.abs(rollTargetX - rollX) < 0.05) rollX = rollTargetX;
+        }
         updateFlying(dt);
+        settle();
+        boolean settled = false;
+        for (Ball b : balls) {
+            if (b.grabbed || b.flying) continue;
+            double before = b.lift;
+            b.lift += (b.rest - b.lift) * Math.min(1, dt * 15);
+            if (Math.abs(b.rest - b.lift) < 0.05) b.lift = b.rest;
+            if (Math.abs(b.lift - before) > 0.001) settled = true;
+        }
+        if (settled) trySnowman();
         if (rolling) eatDrift(dt);
         if (wiping) applyWipe(dt);
         if (clearing) {
@@ -466,7 +484,7 @@ public final class MenuSnow {
             b.angle += b.vx / Math.max(b.r, 1) * dt;
             double surf = supportTop(b.x, b.r, b.lift + b.r, b);
             if (b.lift <= surf && b.va < 0) {
-                if (Math.abs(b.va) > 430) {
+                if (Math.abs(b.va) > 620) {
                     poof(b.x, b.lift + b.r, 12, b.r + 4);
                     deposit(b.x, b.r * 0.5);
                     it.remove();
@@ -474,7 +492,7 @@ public final class MenuSnow {
                     continue;
                 }
                 b.lift = surf;
-                if (Math.abs(b.va) > 140) {
+                if (Math.abs(b.va) > 200) {
                     b.va *= -0.35;
                     b.vx *= 0.55;
                     poof(b.x, surf + 2, 4, b.r);
@@ -563,20 +581,27 @@ public final class MenuSnow {
             UiDraw.circle(g, left + f.x, top - f.above, f.r, UiDraw.alpha(0xFFFFFF, 0.7 * a));
         }
 
-        // The drift: flat body (no stripes) with a soft bumpy ridge of overlapping circles on top.
-        int bodyCol = UiDraw.alpha(0xE9F2FD, 0.97 * a);
+        // The drift: vertically shaded body (white top, bluish foot) under two rows of soft lumps.
+        int bodyTop = UiDraw.alpha(0xFFFFFF, 0.98 * a), bodyBot = UiDraw.alpha(0xB7CBE6, 0.96 * a);
         for (int i = 0; i < h.length; i++) {
             double hh = (driftAt((i - 0.5) * COL) + 2 * driftAt((i + 0.5) * COL) + driftAt((i + 1.5) * COL)) * 0.25;
             if (hh < 0.4) continue;
             int x0 = left + (int) Math.round(i * COL), x1 = left + (int) Math.round((i + 1) * COL);
             int ySurf = top - (int) Math.round(hh);
-            g.fill(x0, ySurf, x1, top + 2, bodyCol);
+            g.fillGradient(x0, ySurf, x1, top + 2, bodyTop, bodyBot);
         }
         for (double x = 1; x < width; x += 3.4) {
             double hh = (driftAt(x - COL) + 2 * driftAt(x) + driftAt(x + COL)) * 0.25;
             if (hh < 0.9) continue;
             UiDraw.circle(g, left + x, top - hh + 0.7, 3.0, UiDraw.alpha(0xFFFFFF, 0.5 * a));
         }
+        for (double x = 2.4; x < width; x += 2.3) {
+            double hh = (driftAt(x - COL) + 2 * driftAt(x) + driftAt(x + COL)) * 0.25;
+            if (hh < 1.2) continue;
+            UiDraw.circle(g, left + x, top - hh + 0.2, 1.5, UiDraw.alpha(0xFFFFFF, 0.75 * a));
+        }
+        // Soft shadow where the drift meets the glass below.
+        g.fillGradient(left, top + 1, left + width, top + 9, UiDraw.alpha(0x0D1622, 0.22 * a), 0x00000000);
 
         // Occasional glints in the snow.
         long bucket = (long) Math.floor(time * 1.6);
@@ -618,6 +643,7 @@ public final class MenuSnow {
 
     private void drawBall(GuiGraphicsExtractor g, double cx, double cy, double r, double angle, double a, boolean dots) {
         if (r < 0.4) return;
+        UiDraw.circle(g, cx, cy, r * 1.18, UiDraw.alpha(0xFFFFFF, 0.16 * a));
         UiDraw.circle(g, cx, cy + r * 0.16, r * 0.98, UiDraw.alpha(0xB9CBE4, 0.5 * a));
         UiDraw.circle(g, cx, cy, r, UiDraw.alpha(0xF4F8FF, 0.98 * a));
         UiDraw.circle(g, cx - r * 0.34, cy - r * 0.38, r * 0.34, UiDraw.alpha(0xFFFFFF, 0.55 * a));

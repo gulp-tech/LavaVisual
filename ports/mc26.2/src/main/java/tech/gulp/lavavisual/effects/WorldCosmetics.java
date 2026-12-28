@@ -201,9 +201,15 @@ public final class WorldCosmetics {
             var rings = new ArrayList<RingFrame>(); var sparks = new ArrayList<SparkFrame>();
             if (c.jumpEnabled) for (Ring r : RINGS) {
                 double age = Math.clamp((now - r.born) / 24.0, 0, 1);
-                rings.add(new RingFrame(r.origin, (float) (c.jumpRadius * (0.2 + 0.8 * (1 - Math.pow(1 - age, 3)))), (float) (Math.sin(Math.min(1, age * 5) * Math.PI / 2) * (1 - age)), false));
-                double echo = Math.clamp((now - r.born - 5) / 19.0, 0, 1);
-                if (now - r.born > 5) rings.add(new RingFrame(r.origin, (float) (c.jumpRadius * 0.85 * (0.2 + 0.8 * (1 - Math.pow(1 - echo, 2)))), (float) ((1 - echo) * 0.6), true));
+                double fi = Math.clamp(age / 0.38, 0, 1), fo = Math.clamp((age - 0.45) / 0.55, 0, 1);
+                double alpha = (fi * fi * (3 - 2 * fi)) * (1 - fo * fo * (3 - 2 * fo));
+                rings.add(new RingFrame(r.origin, (float) (c.jumpRadius * (0.25 + 0.75 * (1 - Math.pow(1 - age, 3)))), (float) alpha, false));
+                double echo = Math.clamp((now - r.born - 6) / 18.0, 0, 1);
+                if (now - r.born > 6) {
+                    double ei = Math.clamp((now - r.born - 6) / 7.0, 0, 1);
+                    double echoAlpha = (ei * ei * (3 - 2 * ei)) * (1 - echo * echo) * 0.55;
+                    rings.add(new RingFrame(r.origin, (float) (c.jumpRadius * 0.85 * (0.3 + 0.7 * (1 - Math.pow(1 - echo, 2)))), (float) echoAlpha, true));
+                }
             }
             for (Spark s : SPARKS) {
                 if (!sparkOn(s, c)) continue;
@@ -353,8 +359,10 @@ public final class WorldCosmetics {
         }
         if (ready && c.jumpEnabled && grounded && !player.onGround() && player.getDeltaMovement().y > 0.08
                 && mc.options.keyJump.isDown() && !player.getAbilities().flying && !player.isInWater() && !player.isPassenger()) {
-            if (RINGS.size() >= 4) RINGS.removeFirst();
-            RINGS.add(new Ring(groundPosition.add(0, 0.035, 0), tick));
+            if (RINGS.size() < 6 || tick - RINGS.getFirst().born() >= 14) {
+                if (RINGS.size() >= 6) RINGS.removeFirst();
+                RINGS.add(new Ring(groundPosition.add(0, 0.035, 0), tick));
+            }
         }
         grounded = player.onGround(); ready = true;
         if (grounded) groundPosition = player.position();

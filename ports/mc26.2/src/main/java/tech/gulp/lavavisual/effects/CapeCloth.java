@@ -26,6 +26,8 @@ public final class CapeCloth {
                 int k = (i * W + j) * 3;
                 REST[k] = -HALF + 2 * HALF * j / (W - 1);
                 REST[k + 1] = -LEN * i / (H - 1);
+                float frac = i / (float) (H - 1);
+                REST[k + 2] = -1.15f * PX * frac * frac;   // the hem rests bowed out from the back
             }
         java.util.List<int[]> links = new java.util.ArrayList<>();
         for (int i = 0; i < H; i++)
@@ -40,8 +42,8 @@ public final class CapeCloth {
         for (int n = 0; n < links.size(); n++) {
             int a = links.get(n)[0] * 3, b = links.get(n)[1] * 3;
             LINK_A[n] = a; LINK_B[n] = b;
-            float dx = REST[b] - REST[a], dy = REST[b + 1] - REST[a + 1];
-            LINK_REST[n] = (float) Math.sqrt(dx * dx + dy * dy);
+            float dx = REST[b] - REST[a], dy = REST[b + 1] - REST[a + 1], dz = REST[b + 2] - REST[a + 2];
+            LINK_REST[n] = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         }
     }
 
@@ -111,7 +113,7 @@ public final class CapeCloth {
         }
 
         void step(Vector3f gravity, Vector3f wind, float speed, boolean crouch) {
-            float dt2 = STEP * STEP, flutter = 2.4f * Math.min(speed, 8f) + 0.35f;
+            float dt2 = STEP * STEP, flutter = 2.4f * Math.min(speed, 8f) + 0.7f;
             for (int k = W * 3; k < p.length; k += 3) {
                 int row = k / 3 / W, col = k / 3 % W;
                 float x = p[k], y = p[k + 1], z = p[k + 2];
@@ -137,8 +139,10 @@ public final class CapeCloth {
                     p[b] -= dx * f; p[b + 1] -= dy * f; p[b + 2] -= dz * f;
                 }
                 for (int k = W * 3; k < p.length; k += 3) {
-                    // Stay behind the back and the legs (further out when crouching), never above the shoulders.
-                    float limit = BACK + (crouch ? p[k + 1] * 0.42f : 0);
+                    // Behind the back, bowing further out toward the hem so the cloth drapes
+                    // instead of lying flat on the spine (further out still when crouching).
+                    float rowNorm = (k / 3 / W) / (float) (H - 1);
+                    float limit = BACK * (1 + rowNorm * rowNorm * 2.4f) + (crouch ? p[k + 1] * 0.42f : 0);
                     if (p[k + 2] > limit) p[k + 2] = limit;
                     if (p[k + 1] > -0.25f * PX) p[k + 1] = -0.25f * PX;
                 }

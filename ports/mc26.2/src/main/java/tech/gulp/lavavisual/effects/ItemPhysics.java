@@ -22,7 +22,7 @@ public final class ItemPhysics {
         boolean lava$ground();
         boolean lava$water();
     }
-    private static final class State { float pitch, roll, yaw, h = Float.NaN, age = Float.NaN; long seen; }
+    private static final class State { float pitch, roll, yaw, h = Float.NaN, age = Float.NaN; long seen, lastNano; }
     private static final Map<Integer, State> STATES = new HashMap<>();
     private static final RandomSource RANDOM = RandomSource.create();
     private static long frames;
@@ -37,32 +37,34 @@ public final class ItemPhysics {
         if (!c.itemPhysics || s.item.isEmpty()) return false;
         Extra extra = (Extra) (Object) s;
         AABB box = s.item.getModelBoundingBox();
-        boolean flat = c.itemPhysicsFlat && box.getZsize() < 0.1;
+        boolean flat = c.itemPhysicsFlat && Math.min(box.getXsize(), Math.min(box.getYsize(), box.getZsize())) < 0.15;
         long now = System.nanoTime();
         State st = STATES.computeIfAbsent(extra.lava$id(), id -> {
             State fresh = new State();
             fresh.yaw = (float) ((id * 2654435761L >>> 8 & 0xFFFF) / 65535.0 * 360);
             return fresh;
         });
-        float dt = Float.isNaN(st.age) ? 0 : Math.clamp(s.ageInTicks - st.age, 0, 3);
+        float dt = st.lastNano == 0 ? 0 : Math.clamp((now - st.lastNano) / 1e9f, 0, 0.05f);
+        st.lastNano = now;
         st.age = s.ageInTicks;
         st.seen = now;
-        float spin = (float) c.itemPhysicsSpin, ease = Math.min(1, dt * 0.4f);
+        float spin = (float) c.itemPhysicsSpin;
+        float ease = 1 - (float) Math.exp(-dt * 9f);   // by wall clock: tick-based easing froze between ticks
         float size = (float) c.itemPhysicsSize;
         if (extra.lava$ground()) {
             st.pitch += (nearest(st.pitch, flat ? 90 : 0, flat ? 180 : 360) - st.pitch) * ease;
-            if (!flat) st.roll += (nearest(st.roll, 0, 360) - st.roll) * ease;
+            st.roll += (nearest(st.roll, 0, flat ? 180 : 360) - st.roll) * ease;
         } else if (extra.lava$water()) {
-            st.pitch += dt * 2.2f * spin;
-            st.roll += dt * 1.3f * spin;
+            st.pitch += dt * 44 * spin;
+            st.roll += dt * 26 * spin;
         } else {
-            st.pitch += dt * 17 * spin;
-            st.roll += dt * 9 * spin;
+            st.pitch += dt * 340 * spin;
+            st.roll += dt * 180 * spin;
         }
         st.pitch %= 720; st.roll %= 720;
-        float rest = (float) ((flat ? box.getZsize() : box.getYsize()) / 2 * size) + 0.012f;
-        float target = extra.lava$ground() ? rest : 0.125f * size + 0.02f;
-        st.h = Float.isNaN(st.h) ? target : st.h + (target - st.h) * Math.min(1, Math.max(ease, 0.05f));
+        float restH = (float) ((flat ? box.getZsize() : box.getYsize()) / 2 * size) + 0.012f;
+        float target = extra.lava$ground() ? restH : 0.125f * size + 0.02f;
+        st.h = Float.isNaN(st.h) ? target : st.h + (target - st.h) * Math.max(ease, Math.min(1, dt * 3f));
         pose.pushPose();
         pose.translate(0, st.h, 0);
         pose.mulPose(new Quaternionf().rotationY((float) Math.toRadians(st.yaw)).rotateX((float) Math.toRadians(st.pitch)).rotateZ((float) Math.toRadians(st.roll)));
