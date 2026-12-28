@@ -80,6 +80,16 @@ jobs:
             --icon build/launcher.ico --vendor "LavaVisual" --java-options "-Xmx512m"
           Compress-Archive -Path out/LavaVisual-Launcher -DestinationPath LavaVisual-Launcher-win.zip -Force
           Get-Item LavaVisual-Launcher-win.zip | Format-Table Name, Length
+      - name: Install WiX 3 (installer exe needs candle/light)
+        shell: pwsh
+        run: |
+          if (Get-Command candle -ErrorAction SilentlyContinue) { echo "WiX already present"; exit 0 }
+          Invoke-WebRequest -Uri https://github.com/wixtoolset/wix/releases/download/wix3112rtm/wix311-binaries.zip -OutFile wix.zip
+          Expand-Archive wix.zip -DestinationPath wix -Force
+          $candle = Get-ChildItem -Recurse -Filter candle.exe wix | Select-Object -First 1
+          if (-not $candle) { echo "::error::candle.exe not found in WiX archive"; exit 1 }
+          Add-Content $env:GITHUB_PATH $candle.DirectoryName
+          echo "WiX at $($candle.DirectoryName)"
       - name: Build the Windows installer exe (needs WiX)
         continue-on-error: true
         shell: pwsh
@@ -90,7 +100,11 @@ jobs:
             --name LavaVisual-Launcher --main-jar LavaVisual-Launcher.jar `
             --main-class tech.gulp.lavavisual.launcher.Launcher `
             --icon build/launcher.ico --vendor "LavaVisual" --app-version "1.0.2" `
-            --java-options "-Xmx512m"
+            --java-options "-Xmx512m" 2>&1 | Tee-Object -Variable out
+          if ($LASTEXITCODE -ne 0) {
+            $out | Select-Object -Last 15 | ForEach-Object { echo "::error::$_" }
+            exit 1
+          }
           Get-ChildItem out-setup | Format-Table Name, Length
           Move-Item out-setup/LavaVisual-Launcher-1.0.2.exe LavaVisual-Launcher-setup.exe -Force
       - name: Publish to the rolling launcher release
