@@ -112,6 +112,8 @@ public final class HudConfig {
     public int trailStyle;
     public double trailLength = 1.1, trailWidth = 1, trailBrightness = 0.9;
     public boolean trailGlow = true;
+    /** Radial speed lines while sprinting or flying on elytra. */
+    public boolean speedLines = true;
     /** Minimap window: 0 circle, 1 square. */
     public int mapShape;
     /** With a LavaVisual hit sound on, the target's vanilla hurt / no-damage sounds of your hits are muted. */

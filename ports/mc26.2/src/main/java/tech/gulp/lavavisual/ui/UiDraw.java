@@ -119,8 +119,12 @@ public final class UiDraw {
         if (rimA > 0 && opacity < 1) rim = (rim & 0xFFFFFF) | ((int) Math.round(rimA * Math.pow(Math.clamp(opacity, 0, 1), 0.35)) << 24);
         round(g, x, y, w, h, r, rim);
         roundV(g, x + 1, y + 1, w - 2, h - 2, Math.max(0, r - 1), alpha(top, opacity), alpha(bottom, opacity));
+        int lightH = Math.min(Math.max(3, h / 5), 12);
+        roundV(g, x + 1, y + 1, w - 2, lightH, Math.max(0, r - 1), alpha(0xFFFFFF, 0.13 * opacity), 0x00FFFFFF);
+        int shadeH = Math.min(Math.max(3, h / 4), 14);
+        roundV(g, x + 1, y + h - 1 - shadeH, w - 2, shadeH, Math.max(0, r - 1), 0x00FFFFFF, alpha(0x000000, 0.14 * opacity));
         int glossH = Math.max(2, h / 3);
-        roundV(g, x + 1, y + 1, w - 2, glossH, Math.max(0, r - 1), alpha(0xFFFFFF, 0.06 * opacity), 0x00FFFFFF);
+        roundV(g, x + 1, y + 1, w - 2, glossH, Math.max(0, r - 1), alpha(0xFFFFFF, 0.03 * opacity), 0x00FFFFFF);
     }
 
     /** Vertical gradient (ARGB top to bottom) with the same smooth corners as {@link #round}. */

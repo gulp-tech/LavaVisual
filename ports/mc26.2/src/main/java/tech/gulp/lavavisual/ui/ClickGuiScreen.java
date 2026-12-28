@@ -64,7 +64,7 @@ public final class ClickGuiScreen extends Screen {
             Map.entry("watermark", Icons.STAMP), Map.entry("badge", Icons.BADGE_CHECK), Map.entry("badge_share", Icons.USER), Map.entry("crosshair", Icons.CROSSHAIR),
             Map.entry("jump", Icons.CIRCLE_DOT), Map.entry("particles", Icons.SPARKLE), Map.entry("ambient", Icons.SPARKLES),
             Map.entry("marker", Icons.TARGET), Map.entry("esp", Icons.SCAN_EYE), Map.entry("kill", Icons.SKULL),
-            Map.entry("hat", Icons.CROWN), Map.entry("wings", Icons.WIND), Map.entry("hat_others", Icons.EYE), Map.entry("trail", Icons.WIND), Map.entry("hands", Icons.HAND), Map.entry("crit", Icons.ZAP), Map.entry("music", Icons.MUSIC), Map.entry("music_auto", Icons.EYE_OFF), Map.entry("zoom", Icons.SEARCH),
+            Map.entry("hat", Icons.CROWN), Map.entry("wings", Icons.WIND), Map.entry("hat_others", Icons.EYE), Map.entry("trail", Icons.WIND), Map.entry("speedlines", Icons.FAST_FORWARD), Map.entry("hands", Icons.HAND), Map.entry("crit", Icons.ZAP), Map.entry("music", Icons.MUSIC), Map.entry("music_auto", Icons.EYE_OFF), Map.entry("zoom", Icons.SEARCH),
             Map.entry("freelook", Icons.EYE), Map.entry("mute_vanilla", Icons.VOLUME_X), Map.entry("trail_glow", Icons.SPARKLES), Map.entry("dummy_spin", Icons.ROTATE_CW),
             Map.entry("zoom_smooth", Icons.WAND_SPARKLES), Map.entry("zoom_mouse", Icons.MOUSE), Map.entry("crit_color", Icons.PALETTE), Map.entry("crit_magic", Icons.SPARKLES), Map.entry("crit_always", Icons.SWORDS),
             Map.entry("sound0", Icons.SWORDS), Map.entry("sound1", Icons.ZAP), Map.entry("sound2", Icons.HEART_PULSE),
@@ -216,12 +216,15 @@ public final class ClickGuiScreen extends Screen {
         double over = motion(hoverMotions, "act:" + title + x + "," + y, hover(x, y, width, 24) ? 1 : 0);
         int yy = y - (int) Math.round(over * 1.5);
         if (over > 0.02) UiDraw.shadow(g, x, yy + 2, width, 24, 6, 2 + (int) (3 * over), 2 + (int) (2 * over), 0.3 * over);
+        boolean scaled = over > 0.02;
+        if (scaled) { float sc = 1 + 0.025f * (float) over; g.pose().pushMatrix(); g.pose().translate(x + width / 2f, yy + 12); g.pose().scale(sc); g.pose().translate(-(x + width / 2f), -(yy + 12)); }
         UiDraw.glass(g, x, yy, width, 24, 6, blend(0x282B33, 0x353945, over), blend(0x212329, 0x2B2F38, over),
                 UiDraw.alpha(0xFFFFFF, 0.07 + 0.11 * over), LavaVisualClient.config().menuOpacity);
         if (over > 0.03) UiDraw.roundH(g, x + 7, yy + 23, width - 14, 1, 0, UiDraw.alpha(accent(), 0.5 * over), UiDraw.alpha(accent2(), 0.5 * over));
         int tx = x + 9;
         if (icon != null) { UiFont.icon(g, font, icon, x + 8, yy + 7, 0xFF000000 | UiDraw.mix(0xAEB6C4, 0xFFFFFF, over)); tx = x + 23; }
         text(g, title, tx, yy + 8, 0xFFE8EAF0, width - (tx - x) - 8); hit(x, y, width, 24, callback);
+        if (scaled) g.pose().popMatrix();
     }
     private void button(GuiGraphicsExtractor g, String title, Runnable callback) { button(g, null, title, callback); }
     private static final String[] HITBOX_TARGETS = {"Все", "Игроки", "Мобы"};
@@ -313,6 +316,8 @@ public final class ClickGuiScreen extends Screen {
         double lit = motion(litMotions, key, enabled ? 1 : 0);
         int yy = y - (int) Math.round(over * 1.5);
         if (over > 0.02) UiDraw.shadow(g, bodyX, yy + 3, bodyW, 48, 8, 3 + (int) (4 * over), 3 + (int) (3 * over), 0.32 * over);
+        boolean scaled = over > 0.02;
+        if (scaled) { float sc = 1 + 0.012f * (float) over; g.pose().pushMatrix(); g.pose().translate(bodyX + bodyW / 2f, yy + 24); g.pose().scale(sc); g.pose().translate(-(bodyX + bodyW / 2f), -(yy + 24)); }
         int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.55) : 0xFFFFFF;
         UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
                 UiDraw.alpha(rim, 0.06 + 0.10 * over + 0.20 * lit), op);
@@ -338,6 +343,7 @@ public final class ClickGuiScreen extends Screen {
             UiFont.icon(g, font, Icons.CHEVRON_RIGHT, bodyX + bodyW - 20, yy + 11, hover(bodyX + bodyW - 26, y, 26, 48) ? 0xFFFFFFFF : 0xFFB3BAC7);
             hit(bodyX + bodyW - 26, y, 26, 48, settings);
         }
+        if (scaled) g.pose().popMatrix();
         cursor += 56;
     }
     private void slider(GuiGraphicsExtractor g, String label, double value, double min, double max, DoubleConsumer setter, boolean integer) {
@@ -822,6 +828,7 @@ public final class ClickGuiScreen extends Screen {
         action(g, Icons.PENCIL, "Редактор крыльев", bodyX + half + 8, cursor, half, () -> minecraft.gui.setScreen(new WingsEditorScreen(this)));
         cursor += 32;
         section(g, "След");
+        toggle(g, "speedlines", "Спидлайны", "Линии скорости при спринте и полёте на элитрах", c.speedLines, () -> { c.speedLines = !c.speedLines; changed(); }, null);
         toggle(g, "trail", "Trails", "Светящийся след за вами", c.trailEnabled, () -> { c.trailEnabled = !c.trailEnabled; changed(); }, null);
         group(g, "trail", c.trailEnabled, () -> {
             chips(g, TRAIL_STYLES, c.trailStyle, i -> { c.trailStyle = i; changed(); });

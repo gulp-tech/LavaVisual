@@ -117,6 +117,7 @@ public final class HudRenderer {
         if (!edit) {
             toast(g, mc);
             if (LavaVisualClient.STATE.hudHidden) return;
+            tech.gulp.lavavisual.effects.SpeedLines.draw(g, mc);
             handDurability(g, mc);
             reachReadout(g, mc);
             tech.gulp.lavavisual.map.WaypointOverlay.draw(g, mc);
