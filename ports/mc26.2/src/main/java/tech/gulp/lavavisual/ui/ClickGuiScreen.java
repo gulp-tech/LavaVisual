@@ -51,6 +51,7 @@ public final class ClickGuiScreen extends Screen {
             "Цвета меню и модулей. Выберите тему или свой цвет.",
             "Что видно в мире: прицел, хитбоксы, досягаемость, время суток.",
             "Размер и прозрачность меню, анимации, конфиги.",
+            "Больше кадров: FPS Boost, адаптивное качество эффектов.",
             "Шляпы, крылья и аксессуары: видны вам и другим игрокам с модом."};
     private static final String[] STYLES = {"узор", "сплошной", "градиент"};
     private static final String[] TAB_ICONS = {Icons.LAYOUT_DASHBOARD, Icons.SPARKLES, Icons.HAND, Icons.VOLUME_2, Icons.MUSIC, Icons.MAP, Icons.KEYBOARD, Icons.PALETTE, Icons.EARTH, Icons.SETTINGS, Icons.GAUGE, Icons.CROWN};
