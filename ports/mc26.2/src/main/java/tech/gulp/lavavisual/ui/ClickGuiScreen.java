@@ -71,7 +71,7 @@ public final class ClickGuiScreen extends Screen {
             Map.entry("sound3", Icons.SKULL), Map.entry("shadows", Icons.LAYERS), Map.entry("animations", Icons.WAND_SPARKLES), Map.entry("durability_warn", Icons.SHIELD), Map.entry("durability_alert", Icons.BELL), Map.entry("durability_sound", Icons.VOLUME_2), Map.entry("hand_durability", Icons.CROSSHAIR), Map.entry("hitbox", Icons.SQUARE_PEN), Map.entry("hitbox_self", Icons.USER), Map.entry("hitbox_mob", Icons.USER), Map.entry("hitbox_aim", Icons.TARGET), Map.entry("hitbox_view", Icons.EYE), Map.entry("reach", Icons.TARGET), Map.entry("reach_marker", Icons.LOCATE_FIXED), Map.entry("reach_line", Icons.NAVIGATION), Map.entry("reach_readout", Icons.RULER),
             Map.entry("sky", Icons.CLOUD_SUN), Map.entry("time", Icons.SUN), Map.entry("cape", Icons.FLAG), Map.entry("outfit", Icons.HEADPHONES), Map.entry("outfit1", Icons.EYE), Map.entry("outfit2", Icons.HEADPHONES), Map.entry("outfit3", Icons.WIND), Map.entry("projectile", Icons.NAVIGATION_2), Map.entry("proj_mine", Icons.USER), Map.entry("proj_glow", Icons.SPARKLES), Map.entry("proj_item", Icons.PALETTE), Map.entry("items", Icons.GEM), Map.entry("items_flat", Icons.LAYERS), Map.entry("boost", Icons.ROCKET), Map.entry("setting", Icons.EYE),
             Map.entry("minimap", Icons.MAP), Map.entry("beams", Icons.SIGNPOST), Map.entry("labels", Icons.NAVIGATION),
-            Map.entry("mapcoords", Icons.LOCATE_FIXED), Map.entry("mapmarks", Icons.MAP_PINNED), Map.entry("tilt", Icons.MOVE_VERTICAL), Map.entry("cooldown", Icons.TIMER), Map.entry("dmgnumbers", Icons.HEART_PULSE), Map.entry("trajectory", Icons.ORBIT), Map.entry("biometoast", Icons.MOUNTAIN), Map.entry("pickuptoast", Icons.GEM));
+            Map.entry("mapcoords", Icons.LOCATE_FIXED), Map.entry("mapmarks", Icons.MAP_PINNED), Map.entry("tilt", Icons.MOVE_VERTICAL), Map.entry("cooldown", Icons.TIMER), Map.entry("dmgnumbers", Icons.HEART_PULSE), Map.entry("trajectory", Icons.ORBIT), Map.entry("biometoast", Icons.MOUNTAIN), Map.entry("pickuptoast", Icons.GEM), Map.entry("dynamicisland", Icons.CIRCLE_DOT), Map.entry("glasshotbar", Icons.LAYERS));
     private final List<Hit> hits = new ArrayList<>();
     private final List<Slider> sliders = new ArrayList<>();
     private final Map<String, Double> hoverMotions = new HashMap<>();
@@ -319,7 +319,7 @@ public final class ClickGuiScreen extends Screen {
         boolean scaled = over > 0.02;
         if (scaled) { float sc = 1 + 0.012f * (float) over; g.pose().pushMatrix(); g.pose().translate(bodyX + bodyW / 2f, yy + 24); g.pose().scale(sc); g.pose().translate(-(bodyX + bodyW / 2f), -(yy + 24)); }
         int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.55) : 0xFFFFFF;
-        UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
+        UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1B1E25, 0x262C36, over), blend(0x171A20, 0x222832, over),
                 UiDraw.alpha(rim, 0.06 + 0.10 * over + 0.20 * lit), op);
         if (lit > 0.01) {
             UiDraw.roundH(g, bodyX + 1, yy + 1, bodyW - 2, 46, 7, UiDraw.alpha(ac, 0.05 * lit), UiDraw.alpha(ac, 0.015 * lit));
@@ -393,7 +393,8 @@ public final class ClickGuiScreen extends Screen {
         renderScale = Math.max(0.25, renderScale);
         mx = (int) (mouseX / renderScale); my = (int) (mouseY / renderScale);
         int canvasW = (int) (width / renderScale), canvasH = (int) (height / renderScale);
-        g.fill(0, 0, width, height, UiDraw.alpha(0x06090F, c.menuDim * enter));
+        extractBackground(g, mouseX, mouseY, delta);   // vanilla blurred backdrop behind the glass
+        g.fill(0, 0, width, height, UiDraw.alpha(0x06090F, c.menuDim * 0.5 * enter));
         g.pose().pushMatrix();
         g.pose().scale((float) renderScale);
         int ac = accent(), ac2 = accent2();
@@ -415,7 +416,7 @@ public final class ClickGuiScreen extends Screen {
         if (c.shadows) {
             double fade = Math.pow(c.menuOpacity, 0.5);
             UiDraw.shadow(g, left, top, panelW, panelH, 10, 7, 3, 0.5 * enter * fade);
-            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.06 * enter * fade);
+            UiDraw.glow(g, left, top, panelW, panelH, 10, 6, ac, ac2, 0.12 * enter * fade);
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
         UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.04), UiDraw.mix(menuBg, 0x000000, 0.28),
@@ -438,7 +439,7 @@ public final class ClickGuiScreen extends Screen {
         if (c.animations) indicator = indicatorSpring.update(frameDt, tabOffset(slot(page)), 150, 1.0);
         else { indicator = tabOffset(slot(page)); indicatorSpring.set(indicator); }
         int indicatorY = top + 72 + (int) indicator;
-        UiDraw.glow(g, left + 8, indicatorY, side - 16, tabH, 6, 3, ac, ac2, 0.10);
+        UiDraw.glow(g, left + 8, indicatorY, side - 16, tabH, 6, 3, ac, ac2, 0.20);
         UiDraw.roundH(g, left + 8, indicatorY, side - 16, tabH, 6, UiDraw.alpha(ac, 0.30), UiDraw.alpha(ac2, 0.07));
         UiDraw.round(g, left + 8, indicatorY, side - 16, 1, 0, UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.3), 0.30));
         UiDraw.roundV(g, left + 8, indicatorY + tabPad - 1, 2, 13, 1, ac, ac2);
@@ -461,11 +462,17 @@ public final class ClickGuiScreen extends Screen {
         if (72 + tabOffset(TABS.length) + 14 < panelH - 21) {
             UiDraw.round(g, left + 11, top + panelH - 25, side - 22, 17, 5, UiDraw.alpha(0xFFFFFF, 0.035 * c.menuOpacity));
             UiDraw.roundH(g, left + 11, top + panelH - 25, side - 22, 1, 0, UiDraw.alpha(ac, 0.28), UiDraw.alpha(ac2, 0.06));
-            text(g, "26.2 · " + tech.gulp.lavavisual.Edition.label(), left + 16, top + panelH - 21, 0xFF6F7988, side - 28);
+            UiDraw.circle(g, left + 17, top + panelH - 16.5, 2.2, UiDraw.alpha(UiDraw.mix(ac, ac2, 0.5), 0.9));
+            String playerName = minecraft.getUser().getName(), edition = tech.gulp.lavavisual.Edition.label();
+            int editionW = UiFont.width(g, font, edition, UiFont.Face.SMALL);
+            text(g, playerName, left + 23, top + panelH - 21, 0xFFD6DCE6, side - 44 - editionW, UiFont.Face.BOLD);
+            UiFont.text(g, font, edition, left + side - 13 - editionW, top + panelH - 20, 0xFF6F7988, editionW + 2, UiFont.Face.SMALL);
         }
         boolean searching = !query.isBlank();
         String heading = searching ? "Поиск" : selected == null ? TABS[page] : selected.equals("crosshair") ? "Прицел" : selected.equals("hat") ? "Шляпы" : selected.equals("wings") ? "Крылья" : SUBPAGES.containsKey(selected) ? SUBPAGES.get(selected) : HudRenderer.title(selected);
-        searchW = Math.max(70, Math.min(150, bodyW / 2 - 20)); searchX = left + panelW - 58 - searchW; searchY = top + 11;
+        searchW = Math.max(70, Math.min(150, bodyW / 2 - 20)); searchY = top + 11;
+        int searchLimit = left + panelW - 58;
+        searchX = Math.clamp((bodyX + searchLimit) / 2 - searchW / 2, bodyX + 96, searchLimit - searchW);
         UiDraw.roundV(g, bodyX - 9, top + 18, 3, 12, 1, ac, ac2);
         headingText(g, heading, bodyX, top + 17, searchX - bodyX - 10, ac, ac2);
         searchField(g, ac, ac2);
@@ -535,7 +542,7 @@ public final class ClickGuiScreen extends Screen {
             pmx = mx; pmy = my;
             roofSnow.update(frameDt, panelW);
             if (!roofSnow.active()) roofSnow.hover(mx - left, top - my, sp, frameDt);
-            roofSnow.draw(g, left, top, enter);   // snow stays white however transparent the glass is
+            roofSnow.draw(g, left, top, enter * Math.pow(c.menuOpacity, 0.35));
         }
         g.pose().popMatrix();
     }
@@ -663,7 +670,7 @@ public final class ClickGuiScreen extends Screen {
             int y = cursor;
             boolean first = i == 0;
             double over = motion(hoverMotions, "r" + i, hover(bodyX, y, bodyW, 36) ? 1 : 0);
-            UiDraw.glass(g, bodyX, y, bodyW, 36, 7, blend(0x1C1F26, 0x2A2F38, over), blend(0x16181E, 0x22262E, over),
+            UiDraw.glass(g, bodyX, y, bodyW, 36, 7, blend(0x1B1E25, 0x262C36, over), blend(0x171A20, 0x222832, over),
                     UiDraw.alpha(0xFFFFFF, 0.06 + 0.08 * over + (first ? 0.10 : 0)), c.menuOpacity);
             if (first) {
                 UiDraw.roundH(g, bodyX, y, bodyW, 36, 7, UiDraw.alpha(ac, 0.12), UiDraw.alpha(ac2, 0.02));
@@ -730,6 +737,10 @@ public final class ClickGuiScreen extends Screen {
                 () -> { cfg.biomeToast = !cfg.biomeToast; changed(); }, null);
         toggle(g, "pickuptoast", "Подбор предметов", "Справа внизу: что и сколько подобрано", cfg.pickupToast,
                 () -> { cfg.pickupToast = !cfg.pickupToast; changed(); }, null);
+        toggle(g, "dynamicisland", "Динамический островок", "Плашка сверху по центру: музыка и уведомления", cfg.dynamicIsland,
+                () -> { cfg.dynamicIsland = !cfg.dynamicIsland; changed(); }, null);
+        toggle(g, "glasshotbar", "Стеклянный хотбар", "Стеклянная подложка под панель предметов", cfg.glassHotbar,
+                () -> { cfg.glassHotbar = !cfg.glassHotbar; changed(); }, null);
         note(g, "По умолчанию выключено: мод ничего не отправляет серверу.");
     }
     private void effects(GuiGraphicsExtractor g) {

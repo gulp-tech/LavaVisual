@@ -116,6 +116,7 @@ public final class HudConfig {
     public boolean speedLines = true;
     public boolean damageNumbers = true, trajectory = true;
     public boolean biomeToast = true, pickupToast = true;
+    public boolean dynamicIsland = true, glassHotbar = true;
     /** Minimap window: 0 circle, 1 square. */
     public int mapShape;
     /** With a LavaVisual hit sound on, the target's vanilla hurt / no-damage sounds of your hits are muted. */

@@ -209,5 +209,14 @@ public final class LavaVisualClient implements ClientModInitializer {
                     || !client.options.getCameraType().isFirstPerson()) original.extractRenderState(g, delta);
             else HudRenderer.crosshair(g);
         });
+        // Glass backing behind the vanilla hotbar slots.
+        HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, original -> (g, delta) -> {
+            if (config.glassHotbar) {
+                int cx = g.guiWidth() / 2, bottom = g.guiHeight();
+                tech.gulp.lavavisual.ui.UiDraw.glass(g, cx - 95, bottom - 25, 190, 25, 7, 0x14171D, 0x0E1014,
+                        tech.gulp.lavavisual.ui.UiDraw.alpha(0xFFFFFF, 0.10), 1);
+            }
+            original.extractRenderState(g, delta);
+        });
     }
 }

@@ -116,6 +116,7 @@ public final class HudRenderer {
         }
         if (!edit) {
             toast(g, mc);
+            tech.gulp.lavavisual.hud.DynamicIsland.draw(g, mc);
             tech.gulp.lavavisual.hud.BiomeToast.draw(g, mc);
             if (LavaVisualClient.STATE.hudHidden) return;
             tech.gulp.lavavisual.effects.SpeedLines.draw(g, mc);
@@ -767,6 +768,7 @@ public final class HudRenderer {
 
     /** Hotkey confirmation, bottom centre above the hotbar, 1.5 s. */
     private static void toast(GuiGraphicsExtractor g, Minecraft mc) {
+        if (LavaVisualClient.config().dynamicIsland) return;   // the island shows notifications instead
         String text = tech.gulp.lavavisual.input.Binds.Toast.text;
         long age = System.currentTimeMillis() - tech.gulp.lavavisual.input.Binds.Toast.at;
         if (text == null || age > 1500) return;
