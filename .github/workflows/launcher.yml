@@ -1,0 +1,86 @@
+name: Launcher (MC 26.2)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'launcher/**'
+      - '.github/workflows/launcher.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Stage the mod jar into launcher resources
+        run: |
+          mkdir -p launcher/build/classes
+          curl -fsSL -o launcher/build/classes/lavavisual-1.0.2-mc26.2.jar \
+            "https://raw.githubusercontent.com/gulp-tech/LavaVisual/${{ github.ref_name }}/artifacts/lavavisual-1.0.2-mc26.2.jar"
+          ls -la launcher/build/classes/
+      - name: Compile and pack the launcher jar
+        run: |
+          javac -d launcher/build/classes $(find launcher/src -name '*.java')
+          jar --create --file launcher/build/LavaVisual-Launcher.jar \
+            --main-class tech.gulp.lavavisual.launcher.Launcher -C launcher/build/classes .
+          ls -la launcher/build/LavaVisual-Launcher.jar
+      - name: Headless launch smoke test (downloads the game, starts it under Xvfb)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          mkdir -p /tmp/lvtest
+          cp launcher/build/LavaVisual-Launcher.jar /tmp/lvtest/
+          cd /tmp/lvtest
+          xvfb-run -a java -jar LavaVisual-Launcher.jar --headless --name CITest --seconds 75
+          echo "--- game log tail ---"
+          tail -20 game/logs/latest.log
+      - name: Upload launcher jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: LavaVisual-Launcher-jar
+          path: launcher/build/LavaVisual-Launcher.jar
+
+  windows-exe:
+    needs: build-and-test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: LavaVisual-Launcher-jar
+          path: dist
+      - name: Build the Windows app image
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          & jpackage --type app-image --input dist --dest out `
+            --name LavaVisual-Launcher --main-jar LavaVisual-Launcher.jar `
+            --main-class tech.gulp.lavavisual.launcher.Launcher `
+            --vendor "LavaVisual" --java-options "-Xmx512m"
+          Compress-Archive -Path out/LavaVisual-Launcher/* -DestinationPath LavaVisual-Launcher-win.zip -Force
+          Get-Item LavaVisual-Launcher-win.zip, dist/LavaVisual-Launcher.jar | Format-Table Name, Length
+      - name: Publish to the rolling launcher release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view launcher >/dev/null 2>&1 || gh release create launcher \
+            --title "LavaVisual Launcher" \
+            --notes "Готовый лаунчер LavaVisual: скачивает Minecraft 26.2, Fabric Loader 0.19.3, Fabric API и мод, запускает игру от вашего ника. Нужен интернет при первом запуске (~400 МБ). Windows: LavaVisual-Launcher-win.zip — распаковать и запустить LavaVisual-Launcher.exe. Без Windows: LavaVisual-Launcher.jar (нужна Java 25)."
+          gh release upload launcher LavaVisual-Launcher-win.zip dist/LavaVisual-Launcher.jar --clobber
+          echo "published:"
+          gh release view launcher --json url --jq .url
