@@ -15,7 +15,7 @@ public final class SpeedLines {
     private static long lastNow;
 
     public static void draw(GuiGraphicsExtractor g, Minecraft mc) {
-        if (!LavaVisualClient.config().speedLines || mc.player == null || mc.options.hudHidden) {
+        if (!LavaVisualClient.config().speedLines || mc.player == null || LavaVisualClient.STATE.hudHidden) {
             fade = 0;
             return;
         }
