@@ -28,7 +28,8 @@ jobs:
           ls -la launcher/build/classes/
       - name: Compile and pack the launcher jar
         run: |
-          javac -d launcher/build/classes $(find launcher/src -name '*.java')
+          javac -d launcher/build/classes $(find launcher/src -name '*.java') > /tmp/javac.log 2>&1 \
+            || { grep "error:" /tmp/javac.log | head -25 | while IFS= read -r l; do echo "::error::${l}"; done; cat /tmp/javac.log; exit 1; }
           jar --create --file launcher/build/LavaVisual-Launcher.jar \
             --main-class tech.gulp.lavavisual.launcher.Launcher -C launcher/build/classes .
           ls -la launcher/build/LavaVisual-Launcher.jar

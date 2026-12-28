@@ -132,36 +132,50 @@ final class Downloader {
     static void untarGz(Path tarGz, Path outDir) throws IOException {
         Files.createDirectories(outDir);
         byte[] header = new byte[512];
+        String pendingName = null;   // set by a GNU long-name or pax path record before the real entry
         try (InputStream raw = new BufferedInputStream(Files.newInputStream(tarGz));
              InputStream in = new GZIPInputStream(raw)) {
             while (true) {
                 if (readFully(in, header) < 512) return;
                 if (isZero(header)) return;
-                String name = tarName(in, header);
                 long size = tarSize(header);
+                char type = (char) header[156];
+                if (type == 'L' || type == 'x') {
+                    // The content is the next entry's name (GNU longname) or key=value records (pax).
+                    byte[] content = in.readNBytes((int) size);
+                    skipN(in, (size + 511) / 512 * 512 - size);
+                    pendingName = type == 'L' ? cString(content, 0, content.length) : paxPath(content);
+                    continue;
+                }
+                String name = pendingName != null ? pendingName : tarName(header);
+                pendingName = null;
                 Path dest = safe(outDir, name);
-                if (name.endsWith("/") || name.endsWith("\\")) {
+                long padded = (size + 511) / 512 * 512;
+                if (type == '5' || name.endsWith("/") || name.endsWith("\\")) {
                     Files.createDirectories(dest);
+                    skipN(in, padded);
                 } else {
                     Files.createDirectories(dest.getParent());
                     copyN(in, dest, size);
+                    skipN(in, padded - size);
                 }
-                skipN(in, (size + 511) / 512 * 512 - size);
             }
         }
     }
 
-    private static String tarName(InputStream in, byte[] header) throws IOException {
+    private static String tarName(byte[] header) {
         String name = cString(header, 0, 100);
         String prefix = cString(header, 345, 155);
-        if (!prefix.isEmpty()) name = prefix + "/" + name;
-        // GNU long-name entry: the real name is the next block of content.
-        if (name.equals("././@LongLink")) {
-            byte[] content = in.readNBytes((int) tarSize(header));
-            skipN(in, (tarSize(header) + 511) / 512 * 512 - tarSize(header));
-            return cString(content, 0, content.length);
+        return prefix.isEmpty() ? name : prefix + "/" + name;
+    }
+
+    private static String paxPath(byte[] content) {
+        String text = new String(content, StandardCharsets.UTF_8);
+        for (String record : text.split("\n")) {
+            int eq = record.indexOf(" path=");
+            if (eq >= 0) return record.substring(eq + 6).trim();
         }
-        return name;
+        return null;
     }
 
     private static String cString(byte[] data, int offset, int length) {
