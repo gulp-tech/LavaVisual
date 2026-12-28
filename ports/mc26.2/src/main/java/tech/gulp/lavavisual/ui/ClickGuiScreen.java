@@ -162,10 +162,8 @@ public final class ClickGuiScreen extends Screen {
     /** A soft card with one line about the page, at the top of its body. */
     private void intro(GuiGraphicsExtractor g, String line) {
         if (collecting) { cursor += 30; return; }
-        int ac = accent(), ac2 = accent2();
-        UiDraw.glass(g, bodyX - 2, cursor, bodyW + 4, 24, 6, UiDraw.mix(ac, 0xFFFFFF, 0.10), UiDraw.mix(ac2, 0x000000, 0.35), UiDraw.alpha(ac, 0.28), 0.55);
-        UiDraw.roundV(g, bodyX - 2, cursor + 5, 2, 14, 1, UiDraw.alpha(ac, 0.9), UiDraw.alpha(ac2, 0.9));
-        text(g, line, bodyX + 8, cursor + 7, 0xFFC9CFDA, bodyW - 16);
+        UiDraw.glass(g, bodyX - 2, cursor, bodyW + 4, 24, 6, 0x23262E, 0x1B1E24, UiDraw.alpha(0xFFFFFF, 0.08), LavaVisualClient.config().menuOpacity);
+        text(g, line, bodyX + 8, cursor + 7, 0xFFB9C1CD, bodyW - 16);
         cursor += 30;
     }
     private static int slot(int page) { for (int k = 0; k < ORDER.length; k++) if (ORDER[k] == page) return k; return 0; }
@@ -357,9 +355,10 @@ public final class ClickGuiScreen extends Screen {
         int filled = (int) Math.round(w * progress), ac = accent(), tip = 0xFF000000 | UiDraw.mix(ac, accent2(), progress);
         if (filled > 0) UiDraw.roundH(g, x, y + 20, filled, 5, 2, ac, tip);
         if (filled > 0) g.fillGradient(x, y + 20, x + filled, y + 21, 0x4DFFFFFF, 0x00FFFFFF);
-        UiDraw.round(g, x + filled - 9, y + 14, 18, 18, 9, UiDraw.alpha(tip, 0.13));
-        UiDraw.round(g, x + filled - 7, y + 16, 14, 14, 7, UiDraw.alpha(tip, 0.30));
-        UiDraw.round(g, x + filled - 6, y + 17, 12, 12, 6, 0xFF000000 | UiDraw.mix(ac, accent2(), progress));
+        int kx = (int) Math.clamp(x + filled - 6, x, x + Math.max(0, w - 12));
+        UiDraw.round(g, kx - 3, y + 14, 18, 18, 9, UiDraw.alpha(tip, 0.13));
+        UiDraw.round(g, kx - 1, y + 16, 14, 14, 7, UiDraw.alpha(tip, 0.30));
+        UiDraw.round(g, kx, y + 17, 12, 12, 6, 0xFF000000 | UiDraw.mix(ac, accent2(), progress));
         UiDraw.round(g, x + filled - 4, y + 18, 8, 10, 4, 0xFFF7F9FC);
         sliders.add(new Slider(x, y + 14, w, min, max, setter)); cursor += 38;
     }
@@ -414,7 +413,7 @@ public final class ClickGuiScreen extends Screen {
         }
         int menuBg = c.color("menu_bg") & 0xFFFFFF;
         UiDraw.glass(g, left, top, panelW, panelH, 10, UiDraw.mix(menuBg, 0xFFFFFF, 0.04), UiDraw.mix(menuBg, 0x000000, 0.28),
-                UiDraw.alpha(0xEAF6FF, 0.32), c.menuOpacity);
+                UiDraw.alpha(0xEAF6FF, 0.22), c.menuOpacity);
         UiDraw.glass(g, left + 4, top + 4, side - 6, panelH - 8, 8, UiDraw.mix(menuBg, 0x000000, 0.38), UiDraw.mix(menuBg, 0x000000, 0.52),
                 UiDraw.alpha(0xFFFFFF, 0.06), c.menuOpacity * 0.85);
         // Frost along the top edge; the divider is a plain pale line.
@@ -529,7 +528,7 @@ public final class ClickGuiScreen extends Screen {
             double sp = frameDt > 0.001 ? Math.hypot(mx - pmx, my - pmy) / frameDt : 0;
             pmx = mx; pmy = my;
             roofSnow.update(frameDt, panelW);
-            if (!roofSnow.active()) roofSnow.hover(mx - left, top - my, sp);
+            if (!roofSnow.active()) roofSnow.hover(mx - left, top - my, sp, frameDt);
             roofSnow.draw(g, left, top, enter * Math.pow(c.menuOpacity, 0.35));
         }
         g.pose().popMatrix();

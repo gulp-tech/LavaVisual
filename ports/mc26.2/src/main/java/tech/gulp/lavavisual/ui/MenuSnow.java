@@ -26,7 +26,7 @@ public final class MenuSnow {
     private boolean seeded;
 
     private static final class Flake { double x, above, vy, r, phase; }
-    private static final class Ball { double x, lift, r, angle; boolean grabbed; }
+    private static final class Ball { double x, lift, r, angle, vx, va, velX, velY; boolean grabbed, flying; }
     private static final class Man { double x, base, s, born; }
     private static final class Part { double x, above, vx, va, life, max, size; }
     private final List<Flake> flakes = new ArrayList<>();
@@ -38,6 +38,7 @@ public final class MenuSnow {
     private boolean rolling, wiping;
     private double rollX, rollAbove, rollR, rollVol, rollAngle, lastRollX, lastX;
     private Ball held;
+    private double grabT, grabX0, grabAbove0, prevX, prevAbove;
     private double wipeX;
 
     // Scripted snowman from the button, and the animated clear-all.
@@ -106,11 +107,11 @@ public final class MenuSnow {
         }
     }
 
-    private double supportTop(double x, double r, double centerAbove) {
+    private double supportTop(double x, double r, double centerAbove, Ball exclude) {
         double top = driftAt(x);
         for (Ball b : balls) {
-            if (b.grabbed) continue;
-            if (Math.abs(b.x - x) < b.r + r * 0.55) {
+            if (b.grabbed || b.flying || b == exclude) continue;
+            if (Math.abs(b.x - x) < (b.r + r) * 0.62) {
                 double bt = b.lift + 2 * b.r;
                 if (bt <= centerAbove + r + 1 && bt > top) top = bt;
             }
@@ -124,13 +125,13 @@ public final class MenuSnow {
         for (int pass = 0; pass < 2; pass++) {
             order.sort((p, q) -> Double.compare(p.lift, q.lift));
             for (Ball b : order) {
-                if (b.grabbed) continue;
+                if (b.grabbed || b.flying) continue;
                 double lift = driftAt(b.x);
                 for (Ball o : balls) {
-                    if (o == b || o.grabbed) continue;
-                    if (Math.abs(o.x - b.x) < o.r + b.r * 0.55) {
+                    if (o == b || o.grabbed || o.flying) continue;
+                    if (Math.abs(o.x - b.x) < (o.r + b.r) * 0.62) {
                         double top = o.lift + 2 * o.r;
-                        if (top <= b.lift + 2 * b.r + 1.5 && top > lift) lift = top;
+                        if (top <= b.lift + 1.5 && top > lift) lift = top;
                     }
                 }
                 b.lift = lift;
@@ -263,6 +264,13 @@ public final class MenuSnow {
             if (Math.hypot(x - b.x, above - (b.lift + b.r)) < b.r + 5) {
                 held = b;
                 b.grabbed = true;
+                b.flying = false;
+                b.velX = b.velY = 0;
+                grabT = time;
+                grabX0 = x;
+                grabAbove0 = above;
+                prevX = x;
+                prevAbove = above;
                 lastX = x;
                 settle();
                 return true;
@@ -285,7 +293,14 @@ public final class MenuSnow {
 
     public void drag(double x, double above) {
         if (rolling) {
-            rollX = Math.clamp(x, 4, Math.max(4, width - 4));
+            double nx = Math.clamp(x, 4, Math.max(4, width - 4));
+            for (Ball b : balls) {
+                if (!b.grabbed && !b.flying && Math.abs(b.x - nx) < (b.r + rollR) * 0.72 && rollAbove < b.lift + 2 * b.r - 2) {
+                    nx = rollX + Math.signum(nx - rollX) * 0.01;
+                    break;
+                }
+            }
+            rollX = nx;
             rollAbove = above;
         }
         if (held != null) {
@@ -305,7 +320,7 @@ public final class MenuSnow {
                 b.x = rollX;
                 b.r = rollR;
                 b.angle = rollAngle;
-                b.lift = supportTop(rollX, rollR, rollAbove);
+                b.lift = supportTop(rollX, rollR, rollAbove, null);
                 balls.add(b);
                 settle();
                 trySnowman();
@@ -314,11 +329,30 @@ public final class MenuSnow {
             }
         }
         if (held != null) {
-            held.grabbed = false;
-            held.lift = supportTop(held.x, held.r, held.lift + held.r);
+            Ball b = held;
             held = null;
-            settle();
-            trySnowman();
+            b.grabbed = false;
+            double moved = Math.hypot(b.x - grabX0, (b.lift + b.r) - grabAbove0);
+            double speed = Math.hypot(b.velX, b.velY);
+            if (time - grabT < 0.3 && moved < 6) {
+                // A tap smashes the ball back into the drift.
+                balls.remove(b);
+                poof(b.x, b.lift + b.r, 12, b.r + 4);
+                deposit(b.x, b.r * 0.5);
+                deposit(b.x - b.r * 0.5, b.r * 0.3);
+                deposit(b.x + b.r * 0.5, b.r * 0.3);
+                settle();
+            } else if (speed > 300) {
+                // Flicked: the ball flies, bounces or splats where it lands.
+                b.flying = true;
+                b.vx = b.velX;
+                b.va = b.velY;
+                settle();
+            } else {
+                b.lift = supportTop(b.x, b.r, b.lift + b.r, b);
+                settle();
+                trySnowman();
+            }
         }
         wiping = false;
     }
@@ -334,19 +368,20 @@ public final class MenuSnow {
         }
     }
 
-    /** A fast flick of the cursor over the drift brushes a little snow aside. */
-    public void hover(double x, double above, double speed) {
-        if (width <= 0 || speed < 650 || above < -2 || above > 70) return;
+    /** Just waving the cursor over the drift brushes snow aside; faster means deeper. */
+    public void hover(double x, double above, double speed, double dt) {
+        if (width <= 0 || dt <= 0) return;
         double surf = driftAt(x);
-        if (above > surf + 12) return;
-        double strength = Math.clamp((speed - 650) / 2600, 0, 0.4);
-        int c0 = colAt(x - 15), c1 = colAt(x + 15);
+        if (above < -3 || above > surf + 10) return;
+        double k = Math.clamp(speed / 1300.0, 0.12, 1) * 6;
+        int c0 = colAt(x - 20), c1 = colAt(x + 20);
         for (int c = c0; c <= c1; c++) {
             double dx = Math.abs((c + 0.5) * COL - x);
-            double f = Math.clamp(1 - dx / 16, 0, 1);
-            h[c] = (float) Math.max(0, h[c] * (1 - strength * f * f));
+            double f = Math.clamp(1 - dx / 21, 0, 1);
+            f = f * f * (3 - 2 * f);
+            h[c] = (float) Math.max(0, h[c] * Math.exp(-k * dt * f));
         }
-        if (Math.random() < 0.4) spawnPart(x + (Math.random() - 0.5) * 18, surf + 2, (Math.random() - 0.5) * 30, 12 + Math.random() * 18, 0.45, 1.4);
+        if (Math.random() < dt * 20) spawnPart(x + (Math.random() - 0.5) * 20, surf + 2, (Math.random() - 0.5) * 34, 10 + Math.random() * 16, 0.4, 1.3);
     }
 
     // ---------- simulation ----------
@@ -388,6 +423,14 @@ public final class MenuSnow {
             }
         }
 
+        if (held != null) {
+            double nvx = (held.x - prevX) / dt, nvy = ((held.lift + held.r) - prevAbove) / dt;
+            held.velX = held.velX * 0.65 + nvx * 0.35;
+            held.velY = held.velY * 0.65 + nvy * 0.35;
+            prevX = held.x;
+            prevAbove = held.lift + held.r;
+        }
+        updateFlying(dt);
         if (rolling) eatDrift(dt);
         if (wiping) applyWipe(dt);
         if (clearing) {
@@ -409,6 +452,40 @@ public final class MenuSnow {
             double surf = driftAt(p.x);
             if (p.above < surf) { p.above = surf; p.va *= -0.25; p.vx *= 0.6; }
         }
+    }
+
+    /** Thrown balls: gravity, a bounce or two, splat on a hard landing, gone off the edges. */
+    private void updateFlying(double dt) {
+        boolean landed = false;
+        for (Iterator<Ball> it = balls.iterator(); it.hasNext(); ) {
+            Ball b = it.next();
+            if (!b.flying) continue;
+            b.va -= 950 * dt;
+            b.x += b.vx * dt;
+            b.lift += b.va * dt;
+            b.angle += b.vx / Math.max(b.r, 1) * dt;
+            double surf = supportTop(b.x, b.r, b.lift + b.r, b);
+            if (b.lift <= surf && b.va < 0) {
+                if (Math.abs(b.va) > 430) {
+                    poof(b.x, b.lift + b.r, 12, b.r + 4);
+                    deposit(b.x, b.r * 0.5);
+                    it.remove();
+                    landed = true;
+                    continue;
+                }
+                b.lift = surf;
+                if (Math.abs(b.va) > 140) {
+                    b.va *= -0.35;
+                    b.vx *= 0.55;
+                    poof(b.x, surf + 2, 4, b.r);
+                } else {
+                    b.flying = false;
+                    landed = true;
+                }
+            }
+            if (b.lift < -170 || b.x < -70 || b.x > width + 70) it.remove();
+        }
+        if (landed) { settle(); trySnowman(); }
     }
 
     private void eatDrift(double dt) {
@@ -486,13 +563,19 @@ public final class MenuSnow {
             UiDraw.circle(g, left + f.x, top - f.above, f.r, UiDraw.alpha(0xFFFFFF, 0.7 * a));
         }
 
-        // The drift itself: a bright soft strip along the roof edge.
+        // The drift: flat body (no stripes) with a soft bumpy ridge of overlapping circles on top.
+        int bodyCol = UiDraw.alpha(0xE9F2FD, 0.97 * a);
         for (int i = 0; i < h.length; i++) {
             double hh = (driftAt((i - 0.5) * COL) + 2 * driftAt((i + 0.5) * COL) + driftAt((i + 1.5) * COL)) * 0.25;
             if (hh < 0.4) continue;
             int x0 = left + (int) (i * COL), x1 = left + (int) ((i + 1) * COL) + 1;
             int ySurf = top - (int) Math.round(hh);
-            g.fillGradient(x0, ySurf, x1, top + 2, UiDraw.alpha(0xFFFFFF, a), UiDraw.alpha(0xBFD2EA, 0.92 * a));
+            g.fill(x0, ySurf, x1, top + 2, bodyCol);
+        }
+        for (double x = 1; x < width; x += 2.2) {
+            double hh = (driftAt(x - COL) + 2 * driftAt(x) + driftAt(x + COL)) * 0.25;
+            if (hh < 0.9) continue;
+            UiDraw.circle(g, left + x, top - hh + 0.7, 2.15, UiDraw.alpha(0xFFFFFF, 0.9 * a));
         }
 
         // Occasional glints in the snow.
@@ -520,7 +603,7 @@ public final class MenuSnow {
             if (br3 > 0.5) drawBall(g, left + buildX, top - (base + 2 * br1 + 2 * br2 + br3 - 2), br3, 0, a, false);
         }
         if (rolling) {
-            double lift = supportTop(rollX, rollR, rollAbove);
+            double lift = supportTop(rollX, rollR, rollAbove, null);
             drawBall(g, left + rollX, top - (lift + rollR), rollR, rollAngle, a, true);
         }
         if (held != null) {

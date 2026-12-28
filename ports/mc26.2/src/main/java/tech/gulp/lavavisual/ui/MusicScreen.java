@@ -116,7 +116,12 @@ public final class MusicScreen extends Screen {
         boolean on = MusicPlayer.playing();
         boolean overPlay = Math.hypot(mx - mid, my - by) <= 14;
         UiDraw.circle(g, mid, by, 14, overPlay ? 0xFF000000 | UiDraw.mix(ac, 0xFFFFFF, 0.15) : ac);
-        UiFont.icon(g, font, on ? Icons.PAUSE : Icons.PLAY, mid - 5, by - 5, 0xFFFFFFFF);
+        if (on) { // pause: two clean bars, centred in the disc
+            g.fill(mid - 4, by - 5, mid - 1, by + 6, 0xFFFFFFFF);
+            g.fill(mid + 1, by - 5, mid + 4, by + 6, 0xFFFFFFFF);
+        } else { // play: a stepped triangle, optically centred
+            for (int i = 0; i < 5; i++) g.fill(mid - 5, by - 5 + i * 2, mid - 2 + i * 2, by - 3 + i * 2, 0xFFFFFFFF);
+        }
         hits.add(new Hit(mid - 14, by - 14, 28, 28, MusicPlayer::toggle));
         playX = mid; playY = by;
         round(g, mx, my, mid + 38, by, 10, Icons.FAST_FORWARD, 0xFFE8EAF0, () -> MusicPlayer.skip(10));
@@ -150,7 +155,14 @@ public final class MusicScreen extends Screen {
             else if (hover) UiDraw.round(g, listX + 2, y + 1, listW - 4, ROW - 2, 5, 0x18FFFFFF);
             int color = !t.playable() ? 0xFF6B7280 : i == current ? 0xFFF2F4F8 : 0xFFC9D0DA;
             String number = (i + 1 < 10 ? "0" : "") + (i + 1);
-            if (i == current && MusicPlayer.active()) UiFont.iconSmall(g, font, MusicPlayer.paused() ? Icons.PAUSE : Icons.PLAY, listX + 7, y + 4, ac);
+            if (i == current && MusicPlayer.active()) {
+                if (MusicPlayer.paused()) {
+                    g.fill(listX + 7, y + 4, listX + 9, y + 11, ac);
+                    g.fill(listX + 11, y + 4, listX + 13, y + 11, ac);
+                } else {
+                    for (int k = 0; k < 4; k++) g.fill(listX + 7, y + 4 + k * 2, listX + 10 + k * 2, y + 6 + k * 2, ac);
+                }
+            }
             else UiFont.text(g, font, number, listX + 8, y + 5, i == current ? ac : 0xFF6B7280, 16, UiFont.Face.SMALL);
             String dur = t.playable() ? MusicPlayer.time(t.seconds()) : "не читается";
             int dw = UiFont.width(g, font, dur, UiFont.Face.SMALL);
