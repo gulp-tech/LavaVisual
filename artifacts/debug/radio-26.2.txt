@@ -1,4 +1,4 @@
-[11:06:35] [Render thread/INFO] (lavavisual) LavaVisual smoke radio ok: station 2, 2.02 s, state 4114
-[11:06:36] [Render thread/INFO] (lavavisual) LavaVisual smoke radio next ok: station 3, 0.86 s
-[11:06:37] [Render thread/INFO] (lavavisual) LavaVisual smoke radio list ok: 12 станций, разговорных 6, радио города 0 (город не определён), музыкальных 6, своих 0
-[11:06:43] [Render thread/INFO] (lavavisual) LavaVisual smoke radio stream ok: Радио Маяк, 5.53 s
+[11:13:46] [Render thread/INFO] (lavavisual) LavaVisual smoke radio ok: station 2, 2.01 s, state 4114
+[11:13:47] [Render thread/INFO] (lavavisual) LavaVisual smoke radio next ok: station 3, 0.86 s
+[11:13:48] [Render thread/INFO] (lavavisual) LavaVisual smoke radio list ok: 12 станций, разговорных 6, радио города 0 (город не определён), музыкальных 6, своих 0
+[11:13:54] [Render thread/INFO] (lavavisual) LavaVisual smoke radio stream ok: Радио Маяк, 4.10 s
