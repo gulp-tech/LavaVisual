@@ -278,7 +278,7 @@ public final class Launcher {
             boolean isClient = name.startsWith("com.mojang:minecraft:");
             Path dest = libraries.resolve(path);
             String sha1 = Json.getStr(artifact, "sha1", null);
-            if (url != null && !url.isBlank() && (!Files.exists(dest) || !org...sha1safe(dest, sha1))) {
+            if (url != null && !url.isBlank() && (!Files.exists(dest) || !sha1safe(dest, sha1))) {
                 ui.log("Качаю " + name);
                 Downloader.download(url, dest);
             }
