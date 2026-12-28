@@ -189,6 +189,10 @@ public final class LavaVisualClient implements ClientModInitializer {
             tech.gulp.lavavisual.effects.HatSync.tick(client);
             tech.gulp.lavavisual.hud.PingMeter.tick(client);
             tech.gulp.lavavisual.hud.DurabilityAlert.tick(client);
+            tech.gulp.lavavisual.hud.BiomeToast.tick(client);
+            tech.gulp.lavavisual.hud.PickupToast.tick(client);
+            tech.gulp.lavavisual.effects.DamageNumbers.tick(client);
+            tech.gulp.lavavisual.effects.Trajectory.tick(client);
             tech.gulp.lavavisual.map.Minimap.tick(client);
             if (client.player != null) {
                 var pos = client.player.blockPosition();

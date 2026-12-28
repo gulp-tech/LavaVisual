@@ -71,7 +71,7 @@ public final class ClickGuiScreen extends Screen {
             Map.entry("sound3", Icons.SKULL), Map.entry("shadows", Icons.LAYERS), Map.entry("animations", Icons.WAND_SPARKLES), Map.entry("durability_warn", Icons.SHIELD), Map.entry("durability_alert", Icons.BELL), Map.entry("durability_sound", Icons.VOLUME_2), Map.entry("hand_durability", Icons.CROSSHAIR), Map.entry("hitbox", Icons.SQUARE_PEN), Map.entry("hitbox_self", Icons.USER), Map.entry("hitbox_mob", Icons.USER), Map.entry("hitbox_aim", Icons.TARGET), Map.entry("hitbox_view", Icons.EYE), Map.entry("reach", Icons.TARGET), Map.entry("reach_marker", Icons.LOCATE_FIXED), Map.entry("reach_line", Icons.NAVIGATION), Map.entry("reach_readout", Icons.RULER),
             Map.entry("sky", Icons.CLOUD_SUN), Map.entry("time", Icons.SUN), Map.entry("cape", Icons.FLAG), Map.entry("outfit", Icons.HEADPHONES), Map.entry("outfit1", Icons.EYE), Map.entry("outfit2", Icons.HEADPHONES), Map.entry("outfit3", Icons.WIND), Map.entry("projectile", Icons.NAVIGATION_2), Map.entry("proj_mine", Icons.USER), Map.entry("proj_glow", Icons.SPARKLES), Map.entry("proj_item", Icons.PALETTE), Map.entry("items", Icons.GEM), Map.entry("items_flat", Icons.LAYERS), Map.entry("boost", Icons.ROCKET), Map.entry("setting", Icons.EYE),
             Map.entry("minimap", Icons.MAP), Map.entry("beams", Icons.SIGNPOST), Map.entry("labels", Icons.NAVIGATION),
-            Map.entry("mapcoords", Icons.LOCATE_FIXED), Map.entry("mapmarks", Icons.MAP_PINNED), Map.entry("tilt", Icons.MOVE_VERTICAL), Map.entry("cooldown", Icons.TIMER));
+            Map.entry("mapcoords", Icons.LOCATE_FIXED), Map.entry("mapmarks", Icons.MAP_PINNED), Map.entry("tilt", Icons.MOVE_VERTICAL), Map.entry("cooldown", Icons.TIMER), Map.entry("dmgnumbers", Icons.HEART_PULSE), Map.entry("trajectory", Icons.ORBIT), Map.entry("biometoast", Icons.MOUNTAIN), Map.entry("pickuptoast", Icons.GEM));
     private final List<Hit> hits = new ArrayList<>();
     private final List<Slider> sliders = new ArrayList<>();
     private final Map<String, Double> hoverMotions = new HashMap<>();
@@ -726,6 +726,10 @@ public final class ClickGuiScreen extends Screen {
                 () -> { cfg.badgeEnabled = !cfg.badgeEnabled; changed(); }, null);
         toggle(g, "badge_share", "Делиться значком и косметикой", "Игроки с LavaVisual увидят значок, шляпу, крылья, плащ и аксессуары", cfg.badgeShare,
                 () -> { cfg.badgeShare = !cfg.badgeShare; changed(); }, null);
+        toggle(g, "biometoast", "Биом", "Название биома при входе в него · сразу обратно без плашки", cfg.biomeToast,
+                () -> { cfg.biomeToast = !cfg.biomeToast; changed(); }, null);
+        toggle(g, "pickuptoast", "Подбор предметов", "Справа внизу: что и сколько подобрано", cfg.pickupToast,
+                () -> { cfg.pickupToast = !cfg.pickupToast; changed(); }, null);
         note(g, "По умолчанию выключено: мод ничего не отправляет серверу.");
     }
     private void effects(GuiGraphicsExtractor g) {
@@ -743,6 +747,7 @@ public final class ClickGuiScreen extends Screen {
             slider(g, "Размер маркера", c.markerSize, 0.15, 0.9, v -> c.markerSize = v, false);
         });
         toggle(g, "kill", "Kill Effect", "Столб света и искры, когда ваша цель погибает", c.killEffect, () -> { c.killEffect = !c.killEffect; changed(); }, null);
+        toggle(g, "dmgnumbers", "Цифры урона", "Летящие цифры над целью, когда ей больно · криты крупнее и краснее", c.damageNumbers, () -> { c.damageNumbers = !c.damageNumbers; changed(); }, null);
         section(g, "Визуалы");
         toggle(g, "hitbox", "Хитбоксы", "Белые рамки, как в ванильном F3+B · цвета настраиваются", c.hitboxEnabled, () -> { c.hitboxEnabled = !c.hitboxEnabled; changed(); }, null);
         group(g, "hitbox", c.hitboxEnabled, () -> {
@@ -829,6 +834,7 @@ public final class ClickGuiScreen extends Screen {
         cursor += 32;
         section(g, "След");
         toggle(g, "speedlines", "Спидлайны", "Линии скорости при спринте и полёте на элитрах", c.speedLines, () -> { c.speedLines = !c.speedLines; changed(); }, null);
+        toggle(g, "trajectory", "Траектория полёта", "Пунктир полёта жемчуга, яиц, снежков, зелий, трезубца и лука", c.trajectory, () -> { c.trajectory = !c.trajectory; changed(); }, null);
         toggle(g, "trail", "Trails", "Светящийся след за вами", c.trailEnabled, () -> { c.trailEnabled = !c.trailEnabled; changed(); }, null);
         group(g, "trail", c.trailEnabled, () -> {
             chips(g, TRAIL_STYLES, c.trailStyle, i -> { c.trailStyle = i; changed(); });

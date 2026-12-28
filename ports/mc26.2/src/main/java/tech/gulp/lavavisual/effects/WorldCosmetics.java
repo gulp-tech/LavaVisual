@@ -183,6 +183,8 @@ public final class WorldCosmetics {
                 if (WING_CLOCKS.size() > 64) WING_CLOCKS.values().removeIf(clock -> nanos - clock.last > 5_000_000_000L);
             }
             var waypointBeams = tech.gulp.lavavisual.map.WaypointOverlay.extract(mc, context.levelState().cameraRenderState, partial);
+            tech.gulp.lavavisual.effects.DamageNumbers.extract(mc, context.levelState().cameraRenderState, partial);
+            tech.gulp.lavavisual.effects.Trajectory.extract(mc, context.levelState().cameraRenderState, partial);
             Vec3 esp = null;
             float espHeight = 0, espWidth = 0;
             var snapshot = tech.gulp.lavavisual.hud.TargetSnapshot.current;

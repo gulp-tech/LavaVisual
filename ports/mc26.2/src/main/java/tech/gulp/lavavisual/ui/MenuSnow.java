@@ -572,20 +572,20 @@ public final class MenuSnow {
             int ySurf = top - (int) Math.round(hh);
             g.fill(x0, ySurf, x1, top + 2, bodyCol);
         }
-        for (double x = 1; x < width; x += 2.2) {
+        for (double x = 1; x < width; x += 3.4) {
             double hh = (driftAt(x - COL) + 2 * driftAt(x) + driftAt(x + COL)) * 0.25;
             if (hh < 0.9) continue;
-            UiDraw.circle(g, left + x, top - hh + 0.7, 2.15, UiDraw.alpha(0xFFFFFF, 0.9 * a));
+            UiDraw.circle(g, left + x, top - hh + 0.7, 3.0, UiDraw.alpha(0xFFFFFF, 0.5 * a));
         }
 
         // Occasional glints in the snow.
         long bucket = (long) Math.floor(time * 1.6);
-        for (int i = 2; i < h.length - 2; i += 5) {
+        for (int i = 2; i < h.length - 2; i += 9) {
             double hh = driftAt((i + 0.5) * COL);
             if (hh < 2.5) continue;
             double tw = Math.sin(time * 2.3 + i * 1.71);
             double hash = Math.abs((Math.sin(i * 12.9898 + bucket * 78.233) * 43758.5453) % 1);
-            if (tw > 0.9 && hash > 0.55) {
+            if (tw > 0.9 && hash > 0.72) {
                 int cx = left + (int) ((i + 0.5) * COL), sy = top - (int) Math.round(hh) + 1;
                 double al = a * (tw - 0.9) * 7;
                 g.fill(cx - 2, sy, cx + 3, sy + 1, UiDraw.alpha(0xFFFFFF, al));

@@ -116,11 +116,15 @@ public final class HudRenderer {
         }
         if (!edit) {
             toast(g, mc);
+            tech.gulp.lavavisual.hud.BiomeToast.draw(g, mc);
             if (LavaVisualClient.STATE.hudHidden) return;
             tech.gulp.lavavisual.effects.SpeedLines.draw(g, mc);
+            tech.gulp.lavavisual.hud.PickupToast.draw(g, mc);
             handDurability(g, mc);
             reachReadout(g, mc);
             tech.gulp.lavavisual.map.WaypointOverlay.draw(g, mc);
+            tech.gulp.lavavisual.effects.DamageNumbers.draw(g, mc);
+            tech.gulp.lavavisual.effects.Trajectory.draw(g, mc);
             lyrics(g, mc, c);
         }
         for (String id : HudConfig.IDS) {
