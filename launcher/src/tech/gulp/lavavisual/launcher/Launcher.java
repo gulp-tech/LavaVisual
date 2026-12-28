@@ -43,7 +43,6 @@ import javax.swing.SwingUtilities;
 // the game with an offline name. No account needed; premium servers that
 // insist on a licensed name will still want the real account nickname typed in.
 public final class Launcher {
-    private Launcher() { }
 
     private static final String MC = "26.2";
     private static final String LOADER = "0.19.3";
