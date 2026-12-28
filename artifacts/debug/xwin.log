@@ -1,4 +1,4 @@
-=== 21:00:00 ===
+=== 08:28:34 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
@@ -6,133 +6,133 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      0 children.
 
-=== 21:00:15 ===
+=== 08:28:49 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+0  +0+0
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:00:30 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:00:45 ===
+=== 08:29:04 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:01:01 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:01:16 ===
+=== 08:29:19 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:01:31 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:01:46 ===
+=== 08:29:34 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:02:01 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:02:16 ===
+=== 08:29:49 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:02:31 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:02:46 ===
+=== 08:30:04 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
-=== 21:03:01 ===
-
-xwininfo: Window id: 0x21f (the root window) (has no name)
-
-  Root window id: 0x21f (the root window) (has no name)
-  Parent window id: 0x0 (none)
-     2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
-
-=== 21:03:16 ===
+=== 08:30:19 ===
 
 xwininfo: Window id: 0x21f (the root window) (has no name)
 
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      2 children:
-     0x400008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
-     0x400001 (has no name): ()  1x1+0+0  +0+0
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:30:34 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:30:49 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:31:04 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:31:19 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:31:34 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+
+=== 08:31:49 ===
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     2 children:
+     0x800008 "Minecraft* 26.2 - Singleplayer": ("Minecraft* 26.2" "Minecraft* 26.2")  1280x960+0+32  +0+32
+     0x800001 (has no name): ()  1x1+0+0  +0+0
 
