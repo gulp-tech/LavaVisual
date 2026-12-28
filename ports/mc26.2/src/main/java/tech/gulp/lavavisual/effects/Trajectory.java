@@ -8,8 +8,8 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.EggItem;
-import net.minecraft.world.item.EnderPearlItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.LingeringPotionItem;
 import net.minecraft.world.item.SnowballItem;
 import net.minecraft.world.item.SplashPotionItem;
@@ -43,7 +43,7 @@ public final class Trajectory {
             } else bowTicks = 0;
         } else {
             bowTicks = 0;
-            if (held.getItem() instanceof EnderPearlItem || held.getItem() instanceof EggItem || held.getItem() instanceof SnowballItem) shot = new Shot(1.5, 0.03);
+            if (held.is(Items.ENDER_PEARL) || held.getItem() instanceof EggItem || held.getItem() instanceof SnowballItem) shot = new Shot(1.5, 0.03);
             else if (held.getItem() instanceof SplashPotionItem || held.getItem() instanceof LingeringPotionItem) shot = new Shot(0.5, 0.03);
             else if (held.getItem() instanceof TridentItem) shot = new Shot(2.5, 0.05);
         }
@@ -56,7 +56,7 @@ public final class Trajectory {
             if (hit != null) { POINTS.add(hit); break; }
             pos = next;
             if (step % 3 == 0) POINTS.add(pos);
-            vel = vel.multiply(0.99).add(0, -shot.gravity(), 0);
+            vel = vel.scale(0.99).add(0, -shot.gravity(), 0);
         }
     }
 

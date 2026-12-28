@@ -7,7 +7,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.biome.Biome;
 import tech.gulp.lavavisual.LavaVisualClient;
 import tech.gulp.lavavisual.ui.UiDraw;
 import tech.gulp.lavavisual.ui.UiFont;
@@ -34,14 +33,14 @@ public final class BiomeToast {
         var key = mc.level.getBiome(pos).unwrapKey();
         if (key.isEmpty()) return;
         var biomeKey = key.get();
-        String id = biomeKey.location().toString();
+        String id = biomeKey.identifier().toString();
         if (id.equals(currentId)) return;
         long now = System.currentTimeMillis();
         if (currentId != null) LEFT_AT.put(currentId, now);
         currentId = id;
         Long left = LEFT_AT.get(id);
         if (left != null && now - left < 30_000) return;   // just came back: stay quiet
-        var loc = biomeKey.location();
+        var loc = biomeKey.identifier();
         currentName = Component.translatable("biome." + loc.getNamespace() + "." + loc.getPath()).getString();
         shownAt = now;
     }
