@@ -393,7 +393,7 @@ public final class ClickGuiScreen extends Screen {
         renderScale = Math.max(0.25, renderScale);
         mx = (int) (mouseX / renderScale); my = (int) (mouseY / renderScale);
         int canvasW = (int) (width / renderScale), canvasH = (int) (height / renderScale);
-        extractBackground(g, mouseX, mouseY, delta);   // vanilla blurred backdrop behind the glass
+        // The vanilla screen wrapper already extracts the blurred background before this method.
         g.fill(0, 0, width, height, UiDraw.alpha(0x06090F, c.menuDim * 0.5 * enter));
         g.pose().pushMatrix();
         g.pose().scale((float) renderScale);
