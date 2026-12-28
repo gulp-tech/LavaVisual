@@ -157,8 +157,8 @@ public final class LavaTitleScreen extends Screen {
             int x = left + (int) Math.round(-14 * (1 - appear) + 4 * h);
             boolean exit = i == list.size() - 1;
             UiDraw.glass(g, x, y, buttonW, buttonH, 7, 0x1D2028, 0x15171C,
-                    UiDraw.alpha(UiDraw.mix(exit ? 0xC2413B : ac, 0xFFFFFF, 0.3), (0.22 + 0.5 * h) * appear), 0.82 * appear);
-            if (h > 0.01) UiDraw.roundH(g, x, y, buttonW, buttonH, 7, UiDraw.alpha(exit ? 0xC2413B : ac, 0.5 * h * appear), UiDraw.alpha(exit ? 0x8E2A2A : ac2, 0.42 * h * appear));
+                    UiDraw.alpha(UiDraw.mix(exit ? 0xC2413B : ac, 0xFFFFFF, 0.3), (0.22 + 0.3 * h) * appear), 0.82 * appear);
+            if (h > 0.01) UiDraw.roundH(g, x, y, buttonW, buttonH, 7, UiDraw.alpha(exit ? 0xC2413B : ac, 0.26 * h * appear), UiDraw.alpha(exit ? 0x8E2A2A : ac2, 0.2 * h * appear));
             int iconColor = UiDraw.alpha(UiDraw.mix(UiDraw.mix(ac, 0xFFFFFF, 0.35), 0xFFFFFF, h), appear);
             UiFont.icon(g, font, item.icon(), x + 10, y + 7, iconColor);
             UiFont.text(g, font, item.label(), x + 29, y + 8, UiDraw.alpha(UiDraw.mix(0xE3E7EE, 0xFFFFFF, h), appear), buttonW - 38, UiFont.Face.BOLD);
@@ -188,7 +188,7 @@ public final class LavaTitleScreen extends Screen {
         boolean over = mx >= x && mx < x + 24 && my >= y && my < y + 24;
         double h = motion("corner" + label, over ? 1 : 0);
         UiDraw.glass(g, x, y, 24, 24, 7, 0x1D2028, 0x15171C, UiDraw.alpha(UiDraw.mix(ac, 0xFFFFFF, 0.3), (0.2 + 0.5 * h) * enter), 0.75 * enter);
-        if (h > 0.01) UiDraw.roundH(g, x, y, 24, 24, 7, UiDraw.alpha(ac, 0.45 * h), UiDraw.alpha(ac2, 0.38 * h));
+        if (h > 0.01) UiDraw.roundH(g, x, y, 24, 24, 7, UiDraw.alpha(ac, 0.25 * h), UiDraw.alpha(ac2, 0.2 * h));
         UiFont.icon(g, font, icon, x + 6, y + 7, UiDraw.alpha(UiDraw.mix(0xC5CCD6, 0xFFFFFF, h), enter));
         if (h > 0.05) {
             int w = UiFont.width(g, font, label, UiFont.Face.SMALL);

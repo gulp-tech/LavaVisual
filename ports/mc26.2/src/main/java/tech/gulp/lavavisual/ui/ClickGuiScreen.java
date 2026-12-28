@@ -92,8 +92,6 @@ public final class ClickGuiScreen extends Screen {
     private double barGrab;
     private String selected, colorOpen;
     private Slider dragging;
-    /** Snow on the menu roof; static so the drift and snowmen survive reopening the menu. */
-    private static final MenuSnow roofSnow = new MenuSnow();
     private int pmx, pmy;
     /** Menu drag from the header or the logo block: grab offset in menu units and the free space of the last frame. */
     private boolean moving;
@@ -319,7 +317,7 @@ public final class ClickGuiScreen extends Screen {
         boolean scaled = over > 0.02;
         if (scaled) { float sc = 1 + 0.012f * (float) over; g.pose().pushMatrix(); g.pose().translate(bodyX + bodyW / 2f, yy + 24); g.pose().scale(sc); g.pose().translate(-(bodyX + bodyW / 2f), -(yy + 24)); }
         int rim = lit > 0.01 ? UiDraw.mix(ac, 0xFFFFFF, 0.55) : 0xFFFFFF;
-        UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1B1E25, 0x262C36, over), blend(0x171A20, 0x222832, over),
+        UiDraw.glass(g, bodyX, yy, bodyW, 48, 8, blend(0x1A1D24, 0x21252F, over), blend(0x15171D, 0x1B1F27, over),
                 UiDraw.alpha(rim, 0.06 + 0.10 * over + 0.20 * lit), op);
         if (lit > 0.01) {
             UiDraw.roundH(g, bodyX + 1, yy + 1, bodyW - 2, 46, 7, UiDraw.alpha(ac, 0.05 * lit), UiDraw.alpha(ac, 0.015 * lit));
@@ -537,13 +535,6 @@ public final class ClickGuiScreen extends Screen {
             text(g, "Назад к модулям", bodyX + 11, top + panelH - 20, 0xFFB3BAC7, bodyW - 11);
         }
         if (selected != null && !searching) hit(bodyX, clipBottom + 2, bodyW, 27, () -> select(null));
-        if (c.roofSnow) {
-            double sp = frameDt > 0.001 ? Math.hypot(mx - pmx, my - pmy) / frameDt : 0;
-            pmx = mx; pmy = my;
-            roofSnow.update(frameDt, panelW);
-            if (!roofSnow.active()) roofSnow.hover(mx - left, top - my, sp, frameDt);
-            roofSnow.draw(g, left, top, enter * Math.pow(c.menuOpacity, 0.35));
-        }
         g.pose().popMatrix();
     }
     private static String norm(String value) { return value.toLowerCase(Locale.ROOT).replace('ё', 'е'); }
@@ -670,7 +661,7 @@ public final class ClickGuiScreen extends Screen {
             int y = cursor;
             boolean first = i == 0;
             double over = motion(hoverMotions, "r" + i, hover(bodyX, y, bodyW, 36) ? 1 : 0);
-            UiDraw.glass(g, bodyX, y, bodyW, 36, 7, blend(0x1B1E25, 0x262C36, over), blend(0x171A20, 0x222832, over),
+            UiDraw.glass(g, bodyX, y, bodyW, 36, 7, blend(0x1A1D24, 0x21252F, over), blend(0x15171D, 0x1B1F27, over),
                     UiDraw.alpha(0xFFFFFF, 0.06 + 0.08 * over + (first ? 0.10 : 0)), c.menuOpacity);
             if (first) {
                 UiDraw.roundH(g, bodyX, y, bodyW, 36, 7, UiDraw.alpha(ac, 0.12), UiDraw.alpha(ac2, 0.02));
@@ -1126,13 +1117,6 @@ public final class ClickGuiScreen extends Screen {
         note(g, "Готовый вид · тема, прозрачность, масштаб и тени одним кликом");
         chips(g, HudConfig.PRESET_NAMES, -1, i -> { c.applyPreset(i); changed(); });
         toggle(g, "cinematic", "Кинорежим", "Скрывает HUD, чёрные полосы сверху и снизу", c.cinematic, () -> { c.cinematic = !c.cinematic; changed(); }, null);
-        toggle(g, "roof_snow", "Снег на меню", "Сугроб на крыше меню: катать снежки мышкой, лепить снеговика", c.roofSnow, () -> { c.roofSnow = !c.roofSnow; changed(); }, null);
-        if (c.roofSnow) {
-            int sw = (bodyW - 8) / 2;
-            action(g, "Слепить снеговика", bodyX, cursor, sw, () -> roofSnow.buildSnowman());
-            action(g, "Смахнуть снег", bodyX + sw + 8, cursor, sw, () -> roofSnow.clearSnow());
-            cursor += 32;
-        }
         toggle(g, "shadows", "Тени панелей", "Мягкая глубина интерфейса", c.shadows, () -> { c.shadows = !c.shadows; changed(); }, null);
         toggle(g, "animations", "Анимации", "Плавные вкладки и переключатели", c.animations, () -> { c.animations = !c.animations; changed(); }, null);
         section(g, "Конфиги");
@@ -1660,7 +1644,6 @@ public final class ClickGuiScreen extends Screen {
             if (event.button() == 1) { capturing = null; return true; }
         }
         double ux = event.x() / renderScale, uy = event.y() / renderScale;
-        if (LavaVisualClient.config().roofSnow && roofSnow.press(ux - left, top - uy, event.button())) return true;
         if (event.button() != 0) return super.mouseClicked(event, doubleClick);
         if (onBar(ux, uy)) {
             // On the thumb: drag it from where it was grabbed; on the track: jump there and keep dragging.
@@ -1708,7 +1691,6 @@ public final class ClickGuiScreen extends Screen {
         scrollTarget = Math.clamp((uy - barGrab - clipTop) / span * barMax, 0, barMax);
     }
     @Override public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-        if (roofSnow.active()) { roofSnow.drag(event.x() / renderScale - left, top - event.y() / renderScale); return true; }
         if (barDragging) { dragBar(event.y() / renderScale); return true; }
         if (touching) {
             double uy = event.y() / renderScale;
@@ -1727,7 +1709,6 @@ public final class ClickGuiScreen extends Screen {
         dragging.set((event.x() / renderScale)); return true;
     }
     @Override public boolean mouseReleased(MouseButtonEvent event) {
-        if (roofSnow.active()) { roofSnow.release(); return true; }
         if (barDragging) { barDragging = false; return true; }
         if (touching) {
             touching = false;
@@ -1747,6 +1728,6 @@ public final class ClickGuiScreen extends Screen {
         }
         return super.mouseScrolled(x, y, horizontal, vertical);
     }
-    @Override public void onClose() { dragging = null; moving = false; barDragging = false; roofSnow.cancel(); changed(); super.onClose(); }
+    @Override public void onClose() { dragging = null; moving = false; barDragging = false; changed(); super.onClose(); }
     @Override public boolean isPauseScreen() { return false; }
 }

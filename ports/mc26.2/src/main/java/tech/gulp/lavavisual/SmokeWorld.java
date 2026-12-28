@@ -441,7 +441,7 @@ final class SmokeWorld {
             LavaVisual.LOGGER.info((ok ? "LavaVisual smoke outfit ok" : "LavaVisual smoke outfit failed") + ": capes " + capes + ", accessories " + extras);
             float restLift = tech.gulp.lavavisual.effects.CapeCloth.lastLift;
             long steps = tech.gulp.lavavisual.effects.CapeCloth.steps;
-            boolean cloth = steps > 0 && walkLift < -0.15f && restLift > walkLift + 0.1f && Float.isFinite(restLift);
+            boolean cloth = steps > 0 && walkLift < restLift - 0.03f && restLift < -0.01f && restLift > -0.09f && Float.isFinite(restLift);
             LavaVisual.LOGGER.info((cloth ? "LavaVisual smoke cape cloth ok" : "LavaVisual smoke cape cloth failed") + String.format(java.util.Locale.ROOT,
                     ": walking %.3f, standing %.3f, steps %d", walkLift, restLift, steps));
             LavaVisual.LOGGER.info("LavaVisual smoke shot world_outfit_front");

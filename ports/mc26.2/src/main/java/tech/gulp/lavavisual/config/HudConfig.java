@@ -31,7 +31,7 @@ public final class HudConfig {
     /** Cinematic mode: HUD hidden, letterbox bars top and bottom. */
     public boolean cinematic;
     /** Snow drift piling up on the menu roof: roll snowballs with the mouse, stack three into a snowman, sweep with the right button. */
-    public boolean roofSnow = true;
+    public boolean roofSnow = false;   // retired with the menu snowdrift; kept so old configs still load
     /** 0 = config with single-colour themes; see {@link #sanitize()}. */
     public int styleVersion;
     public static final String[] THEME_NAMES = {"Мороз", "Лава", "Мята", "Океан", "Неон", "Золото", "Роза", "Закат", "Лёд"};

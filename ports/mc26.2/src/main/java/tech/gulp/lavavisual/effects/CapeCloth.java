@@ -10,8 +10,8 @@ import java.util.Map;
 // Cape cloth: a small Verlet grid in cape space (x across the shoulders, y negative down the back, z
 public final class CapeCloth {
     static final int W = 7, H = 10, N = W * H;
-    static final float PX = 0.9375f / 16, HALF = 5.9f * PX, LEN = 19f * PX;
-    private static final float STEP = 1 / 60f, GRAVITY = 13f, DRAG = 2.6f, DAMP = 0.992f, BACK = -0.35f * PX;
+    static final float PX = 0.9375f / 16, HALF = 5.0f * PX, LEN = 19f * PX;
+    private static final float STEP = 1 / 60f, GRAVITY = 13f, DRAG = 2.6f, DAMP = 0.992f, BACK = -0.30f * PX;
     private static final int[] LINK_A, LINK_B;
     private static final float[] LINK_REST, REST = new float[N * 3];
     private static final Map<Integer, Sim> SIMS = new HashMap<>();
@@ -27,7 +27,7 @@ public final class CapeCloth {
                 REST[k] = -HALF + 2 * HALF * j / (W - 1);
                 REST[k + 1] = -LEN * i / (H - 1);
                 float frac = i / (float) (H - 1);
-                REST[k + 2] = -1.15f * PX * frac * frac;   // the hem rests bowed out from the back
+                REST[k + 2] = -0.55f * PX * frac * frac;   // hem sits half a pixel off the back at rest
             }
         java.util.List<int[]> links = new java.util.ArrayList<>();
         for (int i = 0; i < H; i++)
@@ -113,7 +113,7 @@ public final class CapeCloth {
         }
 
         void step(Vector3f gravity, Vector3f wind, float speed, boolean crouch) {
-            float dt2 = STEP * STEP, flutter = 2.4f * Math.min(speed, 8f) + 0.7f;
+            float dt2 = STEP * STEP, flutter = 2.2f * Math.min(speed, 8f) + 0.25f;
             for (int k = W * 3; k < p.length; k += 3) {
                 int row = k / 3 / W, col = k / 3 % W;
                 float x = p[k], y = p[k + 1], z = p[k + 2];
@@ -139,10 +139,10 @@ public final class CapeCloth {
                     p[b] -= dx * f; p[b + 1] -= dy * f; p[b + 2] -= dz * f;
                 }
                 for (int k = W * 3; k < p.length; k += 3) {
-                    // Behind the back, bowing further out toward the hem so the cloth drapes
-                    // instead of lying flat on the spine (further out still when crouching).
+                    // Kept just off the back: a touch more separation toward the hem, and a bounded
+                    // bit more when crouching, so the cloth hangs close without clipping the body.
                     float rowNorm = (k / 3 / W) / (float) (H - 1);
-                    float limit = BACK * (1 + rowNorm * rowNorm * 2.4f) + (crouch ? p[k + 1] * 0.42f : 0);
+                    float limit = BACK * (1 + rowNorm * 0.5f) + (crouch ? -1.6f * PX * rowNorm * rowNorm : 0);
                     if (p[k + 2] > limit) p[k + 2] = limit;
                     if (p[k + 1] > -0.25f * PX) p[k + 1] = -0.25f * PX;
                 }
