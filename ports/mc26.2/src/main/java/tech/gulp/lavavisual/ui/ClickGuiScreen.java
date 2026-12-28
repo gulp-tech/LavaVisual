@@ -401,7 +401,7 @@ public final class ClickGuiScreen extends Screen {
         g.fillGradient(0, 0, canvasW, canvasH / 3, UiDraw.alpha(0x05070B, 0.28 * enter), 0x00000000);
         g.fillGradient(0, canvasH * 2 / 3, canvasW, canvasH, 0x00000000, UiDraw.alpha(0x05070B, 0.38 * enter));
         if (c.animations) snow(g, canvasW, canvasH, now, enter);
-        panelW = Math.min(600, canvasW - 24); panelH = Math.min(360, canvasH - 24);
+        panelW = Math.min(600, canvasW - 24); panelH = Math.min(392, canvasH - 24);
         freeW = Math.max(0, canvasW - panelW); freeH = Math.max(0, canvasH - panelH);
         left = (int) Math.round(freeW * c.menuX); top = (int) Math.round(freeH * c.menuY) + (int) ((1 - enter) * 6);
         side = panelW < 440 ? 88 : 112; bodyX = left + side + 16; bodyW = panelW - side - 32;
@@ -459,7 +459,7 @@ public final class ClickGuiScreen extends Screen {
             text(g, TABS[i], left + 33, y + tabPad + 1, tabColor, side - 40);
             hit(left + 8, y, side - 16, tabH, () -> navigate(next));
         }
-        if (72 + tabOffset(TABS.length) + 14 < panelH - 21) {
+        if (72 + tabOffset(TABS.length - 1) + 22 + 6 < panelH - 21) {
             UiDraw.round(g, left + 11, top + panelH - 25, side - 22, 17, 5, UiDraw.alpha(0xFFFFFF, 0.035 * c.menuOpacity));
             UiDraw.roundH(g, left + 11, top + panelH - 25, side - 22, 1, 0, UiDraw.alpha(ac, 0.28), UiDraw.alpha(ac2, 0.06));
             UiDraw.circle(g, left + 17, top + panelH - 16.5, 2.2, UiDraw.alpha(UiDraw.mix(ac, ac2, 0.5), 0.9));
