@@ -568,7 +568,7 @@ public final class MenuSnow {
         for (int i = 0; i < h.length; i++) {
             double hh = (driftAt((i - 0.5) * COL) + 2 * driftAt((i + 0.5) * COL) + driftAt((i + 1.5) * COL)) * 0.25;
             if (hh < 0.4) continue;
-            int x0 = left + (int) (i * COL), x1 = left + (int) ((i + 1) * COL) + 1;
+            int x0 = left + (int) Math.round(i * COL), x1 = left + (int) Math.round((i + 1) * COL);
             int ySurf = top - (int) Math.round(hh);
             g.fill(x0, ySurf, x1, top + 2, bodyCol);
         }
