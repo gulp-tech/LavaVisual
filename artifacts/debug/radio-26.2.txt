@@ -1,1 +1,4 @@
-the smoke test did not get to the radio
+[10:09:43] [Render thread/INFO] (lavavisual) LavaVisual smoke radio ok: station 2, 2.03 s, state 4114
+[10:09:43] [Render thread/INFO] (lavavisual) LavaVisual smoke radio next ok: station 3, 0.89 s
+[10:09:44] [Render thread/INFO] (lavavisual) LavaVisual smoke radio list ok: 12 станций, разговорных 6, радио города 0 (город не определён), музыкальных 6, своих 0
+[10:09:50] [Render thread/INFO] (lavavisual) LavaVisual smoke radio stream ok: Радио Маяк, 5.58 s
